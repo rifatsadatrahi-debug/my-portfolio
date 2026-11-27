@@ -1,0 +1,1310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rifat Sadat Rahi, SEO portfolio (v4)</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Geist+Mono:wght@400..600&amp;family=Mrs+Saint+Delafield&amp;display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#FAFAF6}
+.v4{--paper:#FAFAF6;--card:#FFFFFF;--mist:#E9F0EA;--line:#D3DED5;--ink:#13231F;--ink2:#34433D;--muted:#56645E;--teal:#2B7A6B;--teal2:#1F6054;--forest:#14382E;--forest2:#0E2A23;--on-forest:#F1F5F0;--on-forest2:#B9CCC2;--mint:#9FE3C5;--hl:#EFE3A1;--plum:#6A4C7C;--lav:#CDB8E0;--pad:clamp(20px,4cqw,56px);--max:1320px;position:relative;background:var(--paper);color:var(--ink);font-family:'Archivo',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17.5px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.v4 ::selection{background:var(--hl);color:var(--ink)}
+.v4 a{color:var(--teal2)}
+.v4 a:hover{color:var(--ink)}
+.v4 :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:8px}
+.v4-dark :focus-visible,.v4-foot :focus-visible,.v4-contact-sec :focus-visible{outline-color:#FFFFFF}
+.v4 button{font-family:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.v4-sec{position:relative;padding:clamp(72px,8cqw,124px) 0;scroll-margin-top:68px}
+.v4-mist{background:var(--mist)}
+.v4-dark{background:var(--forest);color:var(--on-forest)}
+.v4-dark a{color:var(--mint)}
+.v4-dark a:hover{color:#FFFFFF}
+.d2{margin:0;font-size:clamp(34px,4.7cqw,70px);line-height:.98;font-weight:740;font-stretch:108%;letter-spacing:-.036em;text-wrap:balance}
+.lead{margin:0;font-size:clamp(17.5px,1.4cqw,20px);line-height:1.55;color:var(--ink2);max-width:34em;text-wrap:pretty}
+.v4-dark .lead{color:var(--on-forest2)}
+.v4-sechead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px clamp(32px,6cqw,96px);align-items:end;margin-bottom:clamp(40px,5cqw,72px)}
+@container v4 (max-width:900px){.v4-sechead{grid-template-columns:minmax(0,1fr)}}
+.v4-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.v4-alt{display:none}
+
+/* buttons */
+.v4-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid transparent;font-size:16px;font-weight:650;letter-spacing:-.005em;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .2s cubic-bezier(.2,.7,.2,1),background-color .2s,color .2s,border-color .2s,box-shadow .2s}
+.v4-btn:active{transform:scale(.97)}
+.v4 .v4-btn-ink{background:var(--ink);color:var(--paper)}
+.v4 .v4-btn-ink:hover{background:var(--teal);color:#FFFFFF}
+.v4 .v4-btn-teal{background:var(--teal);color:#FFFFFF}
+.v4 .v4-btn-teal:hover{background:var(--teal2);color:#FFFFFF}
+.v4 .v4-btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
+.v4 .v4-btn-line:hover{background:var(--ink);color:var(--paper)}
+
+/* header (v3) */
+.v4-head{position:sticky;top:0;z-index:60;background:rgba(250,250,246,.86);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.v4-head-in{display:flex;align-items:center;gap:14px;height:68px}
+.v4 .v4-brand{display:flex;align-items:center;gap:12px;min-height:44px;min-width:44px;margin-right:auto;color:var(--ink);text-decoration:none;font-size:17px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.v4-brand img{width:38px;height:38px;border-radius:11px;object-fit:cover;object-position:50% 18%;background:#FFFFFF;border:1px solid var(--line)}
+.v4-nav{display:flex;align-items:center;gap:2px}
+.v4 .v4-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:999px;color:var(--ink2);text-decoration:none;font-size:15.5px;font-weight:560;transition:background-color .2s,color .2s}
+.v4 .v4-nav a:hover{background:var(--mist);color:var(--ink)}
+.v4 .v4-nav a.is-visited{color:var(--plum)}
+.v4 .v4-nav a.is-cur{background:var(--mist);color:var(--ink)}
+.v4-crawlbtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 8px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:14.5px;font-weight:620;cursor:pointer;transition:border-color .2s}
+.v4-crawlbtn:hover{border-color:var(--ink)}
+.v4-tg{position:relative;flex:none;width:38px;height:22px;border-radius:999px;background:#B8C5BC;transition:background-color .25s}
+.v4-tg::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+.v4-crawlbtn[aria-pressed="true"] .v4-tg{background:var(--teal)}
+.v4-crawlbtn[aria-pressed="true"] .v4-tg::after{transform:translateX(16px)}
+.v4-menu{display:none;position:relative;flex:none;width:46px;height:46px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.v4-menu i{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s ease}
+.v4-menu.is-open i:first-child{transform:translateY(4px) rotate(45deg)}
+.v4-menu.is-open i:last-child{transform:translateY(-4px) rotate(-45deg)}
+.v4-prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--teal);transform-origin:0 50%;transform:scaleX(0)}
+.v4-mnav{display:flex;flex-direction:column;padding:6px var(--pad) 22px;border-top:1px solid var(--line);background:var(--paper);animation:v4-drop .25s ease both}
+.v4 .v4-mnav a{display:flex;align-items:center;min-height:54px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:22px;font-weight:700;font-stretch:106%;letter-spacing:-.015em}
+.v4-mnav .v4-crawlbtn{align-self:flex-start;margin-top:16px}
+@keyframes v4-drop{from{opacity:0;transform:translateY(-6px)}}
+@container v4 (max-width:1180px){.v4-nav{display:none}.v4-menu{display:inline-flex}}
+@container v4 (min-width:1181px){.v4-mnav{display:none}}
+@container v4 (max-width:640px){.v4-head-in{gap:10px;height:62px}.v4 .v4-brand{gap:9px;font-size:15.5px}.v4-brand img{width:34px;height:34px;border-radius:10px}.v4-head .v4-btn-ink{display:none}.v4-head .v4-crawl-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%)}.v4-head .v4-crawlbtn{padding:0 8px}}
+
+/* hero: v2 composition, v3 type */
+.v4-hero{position:relative;overflow:clip;padding:clamp(24px,3cqw,44px) 0 clamp(48px,5cqw,76px)}
+.v4-hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(#C7D3C9 1.1px,transparent 1.2px);background-size:24px 24px;-webkit-mask-image:linear-gradient(#000,rgba(0,0,0,.4) 60%,transparent);mask-image:linear-gradient(#000,rgba(0,0,0,.4) 60%,transparent);pointer-events:none}
+.v4-hero::after{content:'';position:absolute;inset:0;background:radial-gradient(40% 46% at 12% 10%,rgba(43,122,107,.17),transparent 72%),radial-gradient(34% 40% at 92% 92%,rgba(234,216,191,.75),transparent 70%);pointer-events:none}
+.v4-hero-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+.v4-stage{position:relative;width:100%;max-width:1000px;height:clamp(300px,38cqw,420px)}
+.v4-fc{position:absolute;left:50%;top:0;z-index:1;width:var(--w);transform:translateX(-50%) scale(var(--fs,1)) translate(var(--x),var(--y)) rotate(var(--r));transform-origin:50% 0}
+.v4-fc-in{animation:v4-fade 1s cubic-bezier(.16,.84,.3,1) calc(.55s + var(--k) * .1s) backwards}
+.v4-fc-b{padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.96);box-shadow:0 18px 40px -18px rgba(19,35,31,.3);text-align:left;animation:v4-bob 6s ease-in-out infinite;animation-delay:calc(var(--k) * -1.1s)}
+@keyframes v4-bob{50%{transform:translateY(-6px)}}
+@keyframes v4-fade{from{opacity:0;transform:translateY(16px)}}
+.v4-fcl{font-size:12px;font-weight:620;color:var(--muted)}
+.v4-fcv{margin:4px 0 6px;font-size:30px;font-weight:760;font-stretch:108%;letter-spacing:-.025em;line-height:1}
+.v4-fc .rr-chip{font-family:inherit;letter-spacing:0}
+.v4-live{display:inline-flex;align-items:center;gap:5px;color:var(--teal2);font-size:12px;font-weight:700}
+.v4-live::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.v4-serp-u{font-size:12px;color:var(--muted)}
+.v4-serp-t{margin-top:2px;font-size:16px;font-weight:700;line-height:1.25;color:var(--teal2)}
+.v4-fsp{animation:v4-fdraw 4.5s ease-in-out infinite}
+@keyframes v4-fdraw{0%{stroke-dashoffset:200}55%,100%{stroke-dashoffset:0}}
+.v4-portrait{position:absolute;left:50%;bottom:0;z-index:2;width:clamp(180px,22cqw,250px);transform:translateX(-50%);border-radius:999px 999px 0 0;overflow:hidden;background:var(--forest);-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.v4-portrait img{display:block;width:100%;height:auto;aspect-ratio:1 / 1.2;object-fit:cover;object-position:50% 10%;animation:v4-zoom 1.6s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes v4-zoom{from{transform:scale(1.14)}}
+.v4-h1{position:relative;z-index:3;margin:-30px 0 0;font-size:clamp(38px,6cqw,88px);line-height:.98;font-weight:760;font-stretch:106%;letter-spacing:-.04em}
+.v4-h1 .ln{display:block;overflow:hidden;padding:0 .05em .1em;margin:0 -.05em -.1em}
+.v4-h1 .ln>span{display:inline-block;max-width:100%;text-wrap:balance;animation:v4-rise 1.05s cubic-bezier(.16,.84,.24,1) backwards}
+.v4-h1 .ln:nth-child(2)>span{animation-delay:.09s}
+@keyframes v4-rise{from{transform:translateY(110%)}}
+.v4-chip{display:inline-flex;align-items:center;gap:.14em;padding:0 .18em 0 .1em;border-radius:.28em;background:rgba(159,227,197,.6);white-space:nowrap}
+.v4-chip-i{display:inline-flex;align-items:center;justify-content:center;width:.62em;height:.62em;border-radius:.18em;background:var(--ink);color:var(--paper)}
+.v4-hero .lead{margin:22px auto 0;max-width:36em;animation:v4-fade .9s cubic-bezier(.2,.7,.2,1) .45s backwards}
+.v4-search{display:flex;align-items:center;gap:12px;width:100%;max-width:640px;height:64px;margin:28px auto 0;padding:0 8px 0 22px;border:2px solid var(--ink);border-radius:999px;background:var(--card);box-shadow:6px 6px 0 var(--ink);text-align:left;animation:v4-fade .9s cubic-bezier(.2,.7,.2,1) .55s backwards}
+.v4-search>svg{flex:none;color:var(--ink2)}
+.v4-qbox{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;font-size:17.5px;color:var(--ink)}
+.v4-caret{display:inline-block;width:2px;height:1.15em;margin-left:2px;background:var(--teal);vertical-align:-4px;animation:v4-blink 1s steps(2) infinite}
+@keyframes v4-blink{50%{opacity:0}}
+.v4-search .v4-btn{flex:none;min-height:46px}
+.v4-serp{margin:16px 0 0;font-size:14.5px;color:var(--muted)}
+.v4-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 16px;margin:clamp(40px,5cqw,64px) 0 0;padding:0;border-top:1.5px solid var(--ink)}
+.v4-facts>div{padding:16px 8px 0 0}
+.v4-facts dt{font-size:14px;color:var(--muted)}
+.v4-facts dd{display:flex;align-items:center;gap:10px;margin:6px 0 0;font-size:17px;font-weight:620;line-height:1.35}
+.v4-dot{position:relative;flex:none;width:9px;height:9px;border-radius:50%;background:var(--teal)}
+.v4-dot::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--teal);animation:v4-ping 1.8s ease-out infinite}
+@keyframes v4-ping{from{opacity:.7;transform:scale(.6)}to{opacity:0;transform:scale(1.5)}}
+@container v4 (max-width:1180px){.v4-fc.o{display:none}}
+@container v4 (max-width:899px){.v4-stage{--fs:.82}.v4-facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:6px}}
+@container v4 (max-width:600px){.v4-stage{--fs:.6;height:290px}.v4-h1{margin-top:-22px}.v4-search{height:58px;padding-left:16px;gap:8px;box-shadow:4px 4px 0 var(--ink)}.v4-qbox{font-size:15.5px}.v4-search .v4-btn{padding:0 16px}}
+@container v4 (max-width:420px){.v4-h1{font-size:34px}}
+@container v4 (max-width:359px){.v4-head .v4-crawlbtn{display:none}}
+
+/* skills marquee (v2) with service links (v3) */
+.v4-skills{padding:clamp(56px,6cqw,92px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;scroll-margin-top:68px}
+.v4-mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.v4-mq+.v4-mq{margin-top:14px}
+.v4-mq-row{display:flex;width:max-content;animation:v4-mq 60s linear infinite}
+.v4-mq-rev .v4-mq-row{animation-direction:reverse}
+.v4-mq:hover .v4-mq-row,.v4-mq:focus-within .v4-mq-row,.v4-mq.is-held .v4-mq-row{animation-play-state:paused}
+.v4-mq-set{display:flex;gap:14px;padding:4px 14px 8px 0}
+@keyframes v4-mq{to{transform:translateX(-33.3333%)}}
+.v4 .v4-pill{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 24px 0 20px;border:1.5px solid var(--line);border-radius:999px;background:#FFFFFF;color:#5E6B65;font-size:19px;font-weight:680;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:color .25s,border-color .25s,transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.v4 .v4-pill svg{flex:none;color:#8A968F;transition:color .25s}
+.v4 .v4-pill:hover,.v4 .v4-pill:focus-visible{color:var(--ink);border-color:var(--ink);transform:translateY(-4px);box-shadow:4px 4px 0 var(--teal)}
+.v4 .v4-pill:hover svg,.v4 .v4-pill:focus-visible svg{color:var(--teal)}
+@container v4 (max-width:600px){.v4 .v4-pill{min-height:48px;padding:0 18px 0 14px;font-size:16px;gap:9px}.v4-mq-row{animation-duration:42s}}
+
+/* numbers: scroll-filling statement (v2) + chart feature (v3) + stat cards with visuals (v2) */
+.v4-scrub{margin-bottom:clamp(56px,7cqw,104px)}
+.v4-scrub-p{margin:0;max-width:1120px;font-size:clamp(30px,4.4cqw,64px);line-height:1.06;font-weight:740;font-stretch:106%;letter-spacing:-.03em;text-wrap:balance}
+.v4-sc{color:rgba(19,35,31,.2);transition:color .45s ease}
+.v4-sc.on{color:var(--ink)}
+.v4-sc.v4-sh.on{color:var(--teal)}
+.v4-feat{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.6fr);gap:clamp(24px,4cqw,64px);align-items:end;padding:clamp(24px,3.4cqw,48px);border-radius:28px;background:var(--forest);color:var(--on-forest)}
+.v4-feat-n{margin:0;font-size:clamp(64px,8cqw,128px);font-weight:780;font-stretch:110%;letter-spacing:-.05em;line-height:.86;color:var(--mint);font-variant-numeric:tabular-nums}
+.v4-feat-l{margin:16px 0 0;font-size:18px;line-height:1.45;color:var(--on-forest)}
+.v4-feat-note{margin:14px 0 0;font-size:14.5px;line-height:1.5;color:var(--on-forest2)}
+.v4-chart{position:relative;margin:0}
+.v4-chart svg{display:block;width:100%;overflow:visible}
+.v4-gl{stroke:rgba(241,245,240,.14);stroke-width:1}
+.v4-line{fill:none;stroke:var(--mint);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.v4-area{opacity:0}
+.v4-end{opacity:0;transition:opacity .4s ease}
+.v4-chart.is-done .v4-end{opacity:1}
+.v4-xaxis{display:flex;justify-content:space-between;margin-top:10px;font-size:14px;color:var(--on-forest2);font-variant-numeric:tabular-nums}
+.v4-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:12px 0 0;padding:0;list-style:none}
+.v4-st{display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:244px;padding:20px;border:1.5px solid var(--ink);border-radius:22px;background:#FFFFFF;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.v4-st:hover{transform:translateY(-4px);box-shadow:6px 6px 0 var(--ink)}
+.v4-st:first-child{background:var(--teal);border-color:var(--teal);color:#FFFFFF}
+.v4-st-n{margin:0;white-space:nowrap;font-size:clamp(34px,3.1cqw,48px);font-weight:760;font-stretch:106%;letter-spacing:-.035em;line-height:.95;font-variant-numeric:tabular-nums}
+.v4-st-l{margin:10px 0 0;font-size:15px;line-height:1.4;color:var(--muted)}
+.v4-st:first-child .v4-st-l{color:#FFFFFF}
+.v4-vis{color:var(--teal)}
+.v4-st:first-child .v4-vis{color:#FFFFFF}
+.v4-bars{display:flex;align-items:flex-end;gap:4px;height:58px}
+.v4-bars i{flex:1;height:var(--h);border-radius:4px 4px 2px 2px;background:currentColor;transform-origin:50% 100%}
+.v4-ring{display:flex;align-items:center;gap:12px}
+.v4-ring svg{flex:none;transform:rotate(-90deg)}
+.v4-ring2{stroke-dashoffset:65.4}
+.v4-ring span{font-size:13px;line-height:1.3;color:var(--muted)}
+.v4-dots{display:grid;grid-template-columns:repeat(14,1fr);gap:5px}
+.v4-dots i{aspect-ratio:1;border-radius:50%;background:currentColor}
+.v4-tiles{display:flex;flex-wrap:wrap;gap:6px}
+.v4-tiles i{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;background:currentColor}
+.v4-tiles svg{color:#FFFFFF}
+.v4-ticks{display:flex;flex-wrap:wrap;gap:6px}
+.v4-ticks i{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:2px solid currentColor}
+.v4-st.arm .v4-bars i{transform:scaleY(0)}
+.v4-st.arm.in .v4-bars i{transform:none;transition:transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 60ms)}
+.v4-st.arm .v4-ring2{stroke-dashoffset:163.4}
+.v4-st.arm.in .v4-ring2{stroke-dashoffset:65.4;transition:stroke-dashoffset 1.8s cubic-bezier(.2,.8,.2,1)}
+.v4-st.arm .v4-dots i{opacity:.14}
+.v4-st.arm.in .v4-dots i{opacity:1;transition:opacity .4s calc(var(--i) * 28ms)}
+.v4-st.arm .v4-tiles i{transform:scale(0)}
+.v4-st.arm.in .v4-tiles i{transform:none;transition:transform .5s cubic-bezier(.3,1.7,.5,1) calc(var(--i) * 80ms)}
+.v4-st.arm .v4-ticks i{opacity:.15}
+.v4-st.arm.in .v4-ticks i{opacity:1;transition:opacity .3s calc(var(--i) * 110ms)}
+@container v4 (min-width:641px) and (max-width:1100px){.v4-stats{grid-template-columns:repeat(6,minmax(0,1fr))}.v4-st{grid-column:span 2}.v4-st:nth-child(n+4){grid-column:span 3}}
+@container v4 (max-width:900px){.v4-feat{grid-template-columns:minmax(0,1fr)}}
+@container v4 (max-width:640px){.v4-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.v4-st{min-height:0;padding:16px 14px;border-radius:18px}.v4-st:last-child{grid-column:1 / -1}.v4-st-n{font-size:clamp(30px,9cqw,42px)}.v4-st-l{font-size:13.5px}.v4-bars{height:44px}.v4-dots{gap:4px}.v4-tiles i{width:22px;height:22px;border-radius:7px}.v4-ticks i{width:20px;height:20px}}
+
+/* services: v2 structure (tabs + panel, accordion on phones), v3 styling */
+.v4-svc{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);grid-template-rows:repeat(7,auto) 1fr;column-gap:20px;row-gap:8px;align-items:start}
+.v4-tab{grid-column:1;display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:14px 16px 14px 20px;border:1.5px solid var(--ink);border-radius:18px;background:#FFFFFF;color:var(--ink);text-align:left;cursor:pointer;scroll-margin-top:84px;transition:background-color .2s,color .2s,border-color .2s}
+.v4-tab:hover{border-color:var(--teal)}
+.v4-tab-txt{flex:1 1 auto;min-width:0}
+.v4-tab-t{display:block;font-size:17.5px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.v4-tab-s{display:block;margin-top:2px;font-size:14.5px;line-height:1.35;color:var(--muted)}
+.v4-tab-a{flex:none;opacity:.35;transition:transform .2s ease,opacity .2s ease}
+.v4-tab.is-open{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.v4-tab.is-open .v4-tab-s{color:var(--on-forest2)}
+.v4-tab.is-open .v4-tab-a{opacity:1;color:var(--mint);transform:translateX(3px)}
+.v4-pnl{grid-column:2;grid-row:1 / span 8;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head head" "list demo" "proof demo" "cta demo";column-gap:32px;align-content:start;padding:clamp(22px,2.8cqw,38px);border:1.5px solid var(--ink);border-radius:26px;background:#FFFFFF;box-shadow:8px 8px 0 var(--ink);animation:v4-open .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes v4-open{from{opacity:0;transform:translateY(-8px)}}
+.v4-pnl-head{grid-area:head}
+.v4-best{margin:0;font-size:15px;color:var(--muted)}
+.v4-pnl h3{margin:8px 0 0;font-size:clamp(28px,2.8cqw,40px);font-weight:740;font-stretch:106%;letter-spacing:-.03em;line-height:1.02}
+.v4-desc{margin:12px 0 0;font-size:18px;line-height:1.55;color:var(--ink2);max-width:40em}
+.v4-inc{grid-area:list;list-style:none;margin:24px 0 0;padding:0;display:grid;gap:11px;align-content:start}
+.v4-inc li{display:flex;align-items:flex-start;gap:12px;font-size:16.5px;line-height:1.45}
+.v4-inc svg{flex:none;margin-top:2px;color:var(--teal)}
+.v4-proof{grid-area:proof;margin:22px 0 0;padding:16px 18px;border-radius:16px;background:var(--hl);font-size:16px;line-height:1.5}
+.v4-proof b{font-weight:720}
+.v4-svc-cta{grid-area:cta;margin-top:22px}
+.v4-demo{grid-area:demo;align-self:start;margin-top:24px}
+.v4 .rr-demo{margin-top:0;border-color:var(--ink);border-radius:20px;background:var(--paper)}
+.v4 .rr-demo,.v4 .rr-demo *{font-family:inherit!important}
+.v4 .rr-demo-h{font-size:13.5px!important;font-weight:620;letter-spacing:0!important;text-transform:none!important;border-bottom-color:var(--ink)!important}
+.v4 .rr-demo [style*="uppercase"]{text-transform:none!important;letter-spacing:0!important;font-size:13px!important}
+.v4 .rr-mini-l{text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important}
+@container v4 (max-width:1240px){.v4-pnl{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "demo" "list" "proof" "cta"}}
+@container v4 (max-width:1000px){.v4-svc{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.v4-tab,.v4-pnl{grid-column:1;grid-row:auto}.v4-pnl{margin:2px 0 10px;box-shadow:5px 5px 0 var(--ink)}}
+@container v4 (max-width:560px){.v4-pnl{padding:20px 16px;border-radius:20px}.v4-tab{min-height:70px;padding:12px 14px 12px 16px}}
+
+/* AI answers (v3) with v2's four points */
+.v4-ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(36px,6cqw,96px);align-items:start}
+.v4-pts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:36px 0 0;padding:0;list-style:none}
+.v4-pt{padding:20px;border:1px solid var(--line);border-radius:20px;background:#FFFFFF}
+.v4-pt h3{margin:0;font-size:18.5px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.v4-pt p{margin:8px 0 0;font-size:15.5px;line-height:1.55;color:var(--ink2)}
+.v4-answer{position:sticky;top:100px;padding:24px;border:1px solid var(--line);border-radius:26px;background:#FFFFFF;box-shadow:0 40px 80px -56px rgba(19,35,31,.6)}
+.v4-answer-h{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+.v4-ask{width:fit-content;max-width:88%;margin:18px 0 0 auto;padding:12px 16px;border-radius:18px 18px 4px 18px;background:var(--ink);color:var(--paper);font-size:16.5px;line-height:1.45}
+.v4-ans{margin:20px 0 0;font-size:17.5px;line-height:1.65}
+.v4-ans .w{opacity:.14;transition:opacity .35s ease;transition-delay:calc(var(--w) * 42ms)}
+.v4-answer.in .v4-ans .w{opacity:1}
+.v4-ans mark{padding:0 3px;border-radius:4px;background:var(--hl);color:inherit}
+.v4-cite{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;margin-left:4px;padding:0 5px;border-radius:6px;background:var(--teal);color:#FFFFFF;font-size:12px;font-weight:700;vertical-align:2px}
+.v4-src{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}
+.v4-src img{width:40px;height:40px;border-radius:10px;object-fit:cover;object-position:50% 18%;background:#FFFFFF;border:1px solid var(--line)}
+.v4-src span{color:var(--muted)}
+.v4-surf{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.v4-surf span{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);font-size:14.5px;font-weight:560}
+@container v4 (max-width:900px){.v4-ai{grid-template-columns:minmax(0,1fr)}.v4-answer{position:relative;top:0}}
+@container v4 (max-width:560px){.v4-pts{grid-template-columns:minmax(0,1fr)}}
+
+/* results: stacking cards (v3) */
+.v4-cases{display:grid;gap:24px}
+.v4-case{position:sticky;top:92px;padding:clamp(24px,3.6cqw,52px);border-radius:30px;background:#FFFFFF;color:var(--ink);box-shadow:0 -24px 60px -40px rgba(0,0,0,.7)}
+.v4-case:nth-child(2){top:116px;background:#DCEAE2}
+.v4-case:nth-child(3){top:140px;background:#F1EBCF}
+.v4-case-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px}
+.v4-tag{margin:0;font-size:15px;font-weight:600;color:var(--ink2)}
+.v4 .v4-ext{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:16px;font-weight:650;color:var(--teal2);text-decoration:underline;text-underline-offset:4px}
+.v4-case-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5cqw,80px);align-items:end;margin-top:18px}
+.v4-case h3{margin:0;font-size:clamp(28px,3.2cqw,48px);font-weight:740;font-stretch:108%;letter-spacing:-.032em;line-height:1}
+.v4-case-body{margin:16px 0 0;font-size:17px;line-height:1.6;color:var(--ink2);max-width:34em}
+.v4-big{margin:0;font-size:clamp(68px,9.6cqw,156px);font-weight:780;font-stretch:112%;letter-spacing:-.055em;line-height:.84;font-variant-numeric:tabular-nums}
+.v4-big-l{margin:12px 0 0;font-size:17px;color:var(--ink2)}
+.v4-mets{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr));gap:10px;margin:28px 0 0;padding:0}
+.v4-met{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.62);border:1px solid rgba(19,35,31,.08)}
+.v4-met b{display:block;font-size:28px;font-weight:740;font-stretch:106%;letter-spacing:-.025em;line-height:1;font-variant-numeric:tabular-nums}
+.v4-met span{display:block;margin-top:7px;font-size:14px;line-height:1.4;color:var(--ink2)}
+@container v4 (max-width:900px){.v4-case,.v4-case:nth-child(2),.v4-case:nth-child(3){position:relative;top:auto}.v4-case-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* placements: browser preview (v2) + ranked DR bars (v3), in sync */
+.v4-place{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5cqw,72px);align-items:start}
+.v4-bw{padding:12px;border:2px solid var(--ink);border-radius:18px;background:#FFFFFF;box-shadow:6px 6px 0 var(--ink)}
+.v4-bw-bar{display:flex;align-items:center;gap:6px}
+.v4-bw-bar>i{width:9px;height:9px;border-radius:50%;background:#C7D3C9}
+.v4-bw-url{position:relative;flex:1;height:28px;margin-left:8px;border-radius:999px;background:var(--mist);overflow:hidden;font-size:13px;color:var(--ink2)}
+.v4-bw-u{position:absolute;left:12px;top:0;line-height:28px;white-space:nowrap;opacity:0;animation:v4-bws 18s ease-in-out infinite;animation-delay:calc(var(--i) * 3s)}
+.v4-bw-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.v4-bw-t{padding:3px 10px;border:1.5px solid var(--ink);border-radius:999px;background:#FFFFFF;font-size:12.5px;font-weight:700;animation:v4-bwt 18s linear infinite;animation-delay:calc(var(--i) * 3s)}
+@keyframes v4-bwt{0%,15%{background:var(--ink);color:#FFFFFF}16.5%,100%{background:#FFFFFF;color:var(--ink)}}
+.v4-bw-body{position:relative;height:196px;margin-top:14px}
+.v4-bw-s{position:absolute;left:0;right:0;top:0;opacity:0;animation:v4-bws 18s ease-in-out infinite;animation-delay:calc(var(--i) * 3s)}
+@keyframes v4-bws{0%{opacity:0;transform:translateY(14px)}3%,13%{opacity:1;transform:none}16%,100%{opacity:0;transform:translateY(-14px)}}
+.v4-sk{height:9px;margin-bottom:8px;border-radius:5px;background:#E3ECE4}
+.v4-bw-s p{margin:4px 0 10px;font-size:15px;line-height:1.55}
+.v4-anch{padding:0 4px;border-radius:5px;background:rgba(43,122,107,.14);color:var(--teal2);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.v4-bw-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.v4-bw-chips span{padding:3px 10px;border-radius:999px;background:var(--mist);font-size:12.5px;font-weight:650}
+.v4-bw-chips span:first-child{background:var(--ink);color:#FFFFFF}
+.v4-bw-cap{margin:12px 0 0;font-size:13.5px;color:var(--muted)}
+.v4-ranks{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.v4-rank{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1.5fr) 48px;align-items:center;gap:16px;margin:0 -12px;padding:14px 12px;border-bottom:1px solid var(--line);border-radius:12px}
+.v4-rank-n{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.v4-rank-d{font-size:clamp(18px,1.6cqw,22px);font-weight:680;letter-spacing:-.01em;overflow-wrap:anywhere}
+.v4-bar{height:10px;border-radius:99px;background:var(--mist);overflow:hidden}
+.v4-bar i{display:block;width:calc(var(--dr) * 1%);height:100%;border-radius:inherit;background:var(--teal);transform-origin:0 50%;transform:scaleX(0);transition:transform 1.3s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * 80ms)}
+.v4-ranks.in .v4-bar i{transform:scaleX(1)}
+.v4-rank-v{font-size:21px;font-weight:740;text-align:right;font-variant-numeric:tabular-nums}
+.v4-rank.v4-sync{animation:v4-rowlit 18s linear infinite;animation-delay:calc(var(--k) * 3s)}
+@keyframes v4-rowlit{0%,15%{background:var(--mist)}16.5%,100%{background:transparent}}
+.v4-place:hover .v4-bw *,.v4-place:hover .v4-sync{animation-play-state:paused}
+@container v4 (min-width:1001px){.v4-place>div:first-child{position:sticky;top:96px}}
+@container v4 (max-width:1000px){.v4-place{grid-template-columns:minmax(0,1fr)}}
+@container v4 (max-width:560px){.v4-rank{grid-template-columns:34px minmax(0,1fr) 40px;row-gap:10px;gap:12px}.v4-bar{grid-column:2 / 4;grid-row:2}}
+
+/* process: line fills, steps turn visited (v3), on a dark section (v2) */
+.v4-steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:0;padding:0;list-style:none;--p:0}
+.v4-steps::before,.v4-steps::after{content:'';position:absolute;left:28px;right:28px;top:27px;height:2px;background:rgba(241,245,240,.2)}
+.v4-steps::after{background:var(--lav);transform-origin:0 50%;transform:scaleX(var(--p))}
+.v4-step{position:relative}
+.v4-step-n{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;border:2px solid rgba(241,245,240,.35);background:var(--forest);color:var(--on-forest);font-size:17px;font-weight:720;font-variant-numeric:tabular-nums;transition:background-color .35s,border-color .35s,color .35s}
+.v4-step.is-visited .v4-step-n{background:var(--lav);border-color:var(--lav);color:var(--forest2)}
+.v4-step h3{margin:22px 0 0;font-size:clamp(24px,2.2cqw,32px);font-weight:720;font-stretch:106%;letter-spacing:-.025em;line-height:1.05}
+.v4-step p{margin:10px 0 0;font-size:16.5px;line-height:1.55;color:var(--on-forest2)}
+.v4-legend{display:flex;align-items:center;gap:10px;margin:16px 0 0;font-size:15px;color:var(--on-forest2)}
+.v4-legend i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--lav)}
+@container v4 (max-width:900px){.v4-steps{grid-template-columns:minmax(0,1fr);gap:34px;padding-left:80px}.v4-steps::before,.v4-steps::after{left:27px;right:auto;top:6px;bottom:6px;width:2px;height:auto}.v4-steps::after{transform-origin:50% 0;transform:scaleY(var(--p))}.v4-step-n{position:absolute;left:-80px;top:-6px}.v4-step h3{margin-top:4px}}
+
+/* about (v3 layout, v2 socials) */
+.v4-about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6cqw,104px);align-items:start}
+.v4-cartoon{display:block;width:clamp(140px,15cqw,196px);aspect-ratio:1;border-radius:30px;object-fit:cover;object-position:50% 20%;background:#FFFFFF;border:1px solid var(--line);box-shadow:6px 6px 0 var(--teal);transform:rotate(-3deg);transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.v4-cartoon:hover{transform:rotate(2deg) scale(1.03)}
+.v4-about h2{margin-top:30px}
+.v4-about p{margin:20px 0 0;font-size:19px;line-height:1.6;color:var(--ink2);max-width:33em}
+.v4-socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.v4 .v4-ic{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:14px;border:1.5px solid var(--ink);color:var(--ink);background:#FFFFFF;transition:background-color .2s,color .2s,transform .3s cubic-bezier(.3,1.5,.5,1)}
+.v4 .v4-ic:hover{background:var(--teal);border-color:var(--teal);color:#FFFFFF;transform:translateY(-4px) rotate(-6deg)}
+.v4-tl{list-style:none;margin:0;padding:0 0 0 26px;border-left:2px solid var(--line)}
+.v4-tl li{position:relative;padding:0 0 30px}
+.v4-tl li:last-child{padding-bottom:0}
+.v4-tl li::before{content:'';position:absolute;left:-33px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--plum)}
+.v4-tl li.is-now::before{background:var(--teal);box-shadow:0 0 0 5px rgba(43,122,107,.2)}
+.v4-tl-y{margin:0;font-size:14.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.v4-tl-o{margin:2px 0 0;font-size:23px;font-weight:720;font-stretch:104%;letter-spacing:-.015em;line-height:1.2}
+.v4-tl-r{margin:2px 0 0;font-size:15.5px;font-weight:620;color:var(--teal2)}
+.v4-tl-d{margin:4px 0 0;font-size:15.5px;line-height:1.5;color:var(--ink2)}
+.v4-now{display:inline-flex;align-items:center;height:22px;margin-left:8px;padding:0 9px;border-radius:999px;background:var(--teal);color:#FFFFFF;font-size:12.5px;font-weight:700;vertical-align:4px}
+@container v4 (max-width:900px){.v4-about{grid-template-columns:minmax(0,1fr)}}
+
+/* toolkit: the user's reference layout (v2) */
+.v4-tools{display:flex;flex-wrap:wrap;align-items:stretch;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper);scroll-margin-top:68px}
+.v4-tools-txt{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:clamp(64px,8cqw,124px) clamp(28px,4cqw,64px) clamp(64px,8cqw,124px) max(var(--pad),calc((100% - var(--max)) / 2 + var(--pad)))}
+.v4-eyebrow{margin:0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal2)}
+.v4-tools-h{margin:20px 0 0;font-size:clamp(40px,5cqw,76px);line-height:.92;font-weight:800;font-stretch:80%;letter-spacing:-.035em;text-transform:uppercase}
+.v4-tools-h span{display:block}
+.v4-tools-h span:last-child{color:var(--teal)}
+.v4-tools-txt .lead{margin-top:26px;max-width:24em;font-size:20px;font-weight:600;line-height:1.45;color:var(--ink)}
+.v4 .v4-more{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:28px;font-size:14.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.v4 .v4-more:hover{color:var(--teal2)}
+.v4-more svg{transition:transform .25s ease}
+.v4-more:hover svg{transform:translateX(4px)}
+.v4-tgrid{flex:1.35 1 560px;min-width:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;list-style:none;border-left:1px solid var(--line);background-image:linear-gradient(#EEF3EE 1px,transparent 1px),linear-gradient(90deg,#EEF3EE 1px,transparent 1px);background-size:30px 30px}
+.v4-tc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:156px;padding:18px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(250,250,246,.82);text-align:center;transition:background-color .25s}
+.v4-tc:nth-child(4n){border-right:0}
+.v4-tc:nth-last-child(-n+4){border-bottom:0}
+.v4-tc img{width:48px;height:48px;object-fit:contain;filter:grayscale(1);opacity:.6;mix-blend-mode:multiply;transition:filter .3s,opacity .3s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.v4-tc-b{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:13px;background:#DCE4DE;color:#3F4D47;font-size:18px;font-weight:780;transition:background-color .3s,color .3s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.v4-tc-n{font-size:12.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;color:var(--muted)}
+.v4-tc:hover{background:#FFFFFF}
+.v4-tc:hover img{filter:none;opacity:1;transform:translateY(-5px) rotate(-5deg) scale(1.08)}
+.v4-tc:hover .v4-tc-b{background:var(--c);color:#FFFFFF;transform:translateY(-5px) rotate(-5deg) scale(1.08)}
+.v4-tc:hover .v4-tc-n{color:var(--ink)}
+@container v4 (max-width:1100px){.v4-tgrid{flex-basis:100%;border-left:0;border-top:1px solid var(--line)}}
+@container v4 (max-width:640px){.v4-tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.v4-tc{min-height:112px;padding:12px 4px;gap:9px}.v4-tc img,.v4-tc-b{width:36px;height:36px}.v4-tc-b{font-size:14px;border-radius:10px}.v4-tc-n{font-size:12px;letter-spacing:.03em}.v4-tc:nth-child(4n){border-right:1px solid var(--line)}.v4-tc:nth-child(3n){border-right:0}.v4-tc:nth-last-child(-n+4){border-bottom:1px solid var(--line)}.v4-tc:nth-last-child(-n+2){border-bottom:0}}
+
+/* FAQ (v3) */
+.v4-faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:clamp(36px,6cqw,104px);align-items:start}
+.v4-faq .lead{margin-top:20px}
+.v4-qs{border-top:1.5px solid var(--ink)}
+.v4-q{border-bottom:1px solid var(--line)}
+.v4-q h3{margin:0;font:inherit}
+.v4-q-h{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;padding:22px 0;border:0;background:none;color:inherit;font-size:clamp(18px,1.6cqw,22px);font-weight:660;line-height:1.35;text-align:left;cursor:pointer}
+.v4-plus{position:relative;flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--ink);color:var(--ink);transition:background-color .25s,color .25s}
+.v4-plus::before,.v4-plus::after{content:'';position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;border-radius:2px;background:currentColor;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.v4-plus::after{transform:rotate(90deg)}
+.v4-q.is-open .v4-plus{background:var(--ink);color:var(--paper)}
+.v4-q.is-open .v4-plus::after{transform:rotate(0)}
+.v4-q-a{margin:0;padding:0 56px 26px 0;font-size:17px;line-height:1.6;color:var(--ink2);animation:v4-open .4s ease both}
+@container v4 (max-width:900px){.v4-faq{grid-template-columns:minmax(0,1fr)}.v4-q-a{padding-right:0}}
+
+/* contact: teal section (v2), form (v3) */
+.v4-contact-sec{background:var(--teal);color:#FFFFFF}
+.v4-contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(36px,6cqw,104px);align-items:start}
+.v4-contact-sec .lead{margin-top:22px;color:rgba(255,255,255,.92)}
+.v4-clinks{display:grid;gap:10px;margin-top:36px;max-width:460px}
+.v4 .v4-clink{display:flex;align-items:center;gap:14px;min-height:58px;padding:0 18px;border:1px solid rgba(255,255,255,.45);border-radius:16px;color:#FFFFFF;text-decoration:none;font-size:17px;font-weight:620;overflow-wrap:anywhere;transition:background-color .2s,border-color .2s}
+.v4 .v4-clink:hover{background:rgba(255,255,255,.1);border-color:#FFFFFF;color:#FFFFFF}
+.v4-clink svg{flex:none}
+.v4-form{padding:clamp(22px,3cqw,40px);border:2px solid var(--ink);border-radius:28px;background:#FFFFFF;color:var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.v4-form :focus-visible{outline-color:var(--teal)}
+.v4-form h3{margin:0;font-size:clamp(24px,2.2cqw,30px);font-weight:720;font-stretch:104%;letter-spacing:-.02em}
+.v4-form label,.v4-form legend{display:block;margin:18px 0 7px;padding:0;font-size:15px;font-weight:650}
+.v4-form fieldset{margin:0;padding:0;border:0;min-width:0}
+.v4-row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+.v4-in{display:block;width:100%;height:52px;padding:0 15px;border:1.5px solid var(--line);border-radius:13px;background:#FFFFFF;color:var(--ink);font-family:inherit;font-size:16px;transition:border-color .2s,box-shadow .2s}
+.v4-in::placeholder{color:#76837D}
+.v4-in:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(43,122,107,.18)}
+textarea.v4-in{height:auto;min-height:112px;padding:13px 15px;resize:vertical;line-height:1.5}
+.v4-needs{display:flex;flex-wrap:wrap;gap:8px}
+.v4-need{min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:#FFFFFF;color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.v4-need:hover{border-color:var(--ink)}
+.v4-need.is-on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.v4-form .v4-btn{width:100%;margin-top:26px;min-height:54px;font-size:17px}
+.v4-note{margin:12px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.v4-draft{max-height:280px;margin-top:16px;padding:16px 18px;overflow:auto;border-radius:14px;background:var(--mist);font-size:15px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.v4-draft-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}
+.v4-draft-acts .v4-btn{width:auto;margin-top:0}
+.v4-linkbtn{min-height:44px;padding:0 6px;border:0;background:none;color:var(--teal2);font-size:16px;font-weight:620;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.is-hidden{display:none!important}
+@container v4 (max-width:1000px){.v4-contact{grid-template-columns:minmax(0,1fr)}}
+@container v4 (max-width:520px){.v4-row2{grid-template-columns:minmax(0,1fr)}.v4-form{box-shadow:5px 5px 0 var(--ink)}}
+
+/* footer with signature */
+.v4-foot{position:relative;overflow:hidden;background:var(--forest2);color:var(--on-forest)}
+.v4-foot-in{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:28px 56px;padding-top:64px;padding-bottom:clamp(160px,19cqw,280px)}
+.v4-foot-name{margin:0;font-size:22px;font-weight:720;letter-spacing:-.015em}
+.v4-foot-role{margin:4px 0 0;font-size:15px;color:var(--on-forest2)}
+.v4-foot nav{display:flex;flex-wrap:wrap;gap:0 4px}
+.v4 .v4-foot a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--on-forest2);text-decoration:none;font-size:15.5px}
+.v4 .v4-foot a:hover{color:#FFFFFF}
+.v4-foot-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;width:100%;padding-top:22px;border-top:1px solid rgba(241,245,240,.18);font-size:15px;color:var(--on-forest2)}
+.v4-foot-meta span{margin-right:auto}
+.v4-sig{position:absolute;left:50%;bottom:-.2em;margin:0;transform:translateX(-50%) rotate(-4deg);font-family:'Mrs Saint Delafield',cursive;font-size:clamp(56px,16cqw,250px);font-weight:400;line-height:1.1;white-space:nowrap;color:rgba(159,227,197,.24);pointer-events:none;user-select:none}
+.v4-sig.arm{clip-path:inset(-20% 100% -20% 0)}
+.v4-sig.arm.in{clip-path:inset(-20% 0 -20% 0);transition:clip-path 3.2s cubic-bezier(.6,0,.2,1)}
+
+/* View as Google (v3) */
+.v4-beam{position:fixed;left:0;right:0;top:0;z-index:90;height:140px;pointer-events:none;opacity:0;background:linear-gradient(to bottom,rgba(43,122,107,0),rgba(43,122,107,.16) 75%,var(--teal))}
+.v4.is-scanning .v4-beam{animation:v4-beam .95s cubic-bezier(.5,0,.3,1) both}
+@keyframes v4-beam{0%{opacity:1;transform:translateY(-140px)}92%{opacity:1}100%{opacity:0;transform:translateY(100vh)}}
+.v4.is-crawl{--paper:#F7F8F5;--card:#F7F8F5;background:#F7F8F5;font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:15px}
+.v4.is-crawl *{font-family:inherit!important;font-stretch:100%!important;letter-spacing:0!important;text-transform:none!important;text-shadow:none!important;box-shadow:none!important;animation:none!important;transition:none!important}
+.v4.is-crawl :where(section,header,footer,.v4-case,.v4-form,.v4-answer,.v4-pnl,.v4-tools,.v4-feat,.v4-st,.v4-pt,.v4-tab){background:transparent!important;color:var(--ink)!important;border-radius:0!important}
+.v4.is-crawl .v4-head{background:rgba(247,248,245,.94)!important}
+.v4.is-crawl :where(p,li,dd,dt,span,b,label,legend,h1,h2,h3,div,button){color:var(--ink)!important}
+.v4.is-crawl [aria-hidden="true"],.v4.is-crawl img,.v4.is-crawl svg{display:none!important}
+.v4.is-crawl .v4-alt{display:block;margin:6px 0;padding:6px 10px;border:1px dashed #9AA79F;color:var(--muted)!important;font-size:13px;white-space:normal}
+.v4.is-crawl .v4-sr{position:static!important;width:auto;height:auto;overflow:visible;clip:auto;clip-path:none;white-space:normal;display:block;margin:6px 0;padding:6px 10px;border:1px dashed #9AA79F;color:var(--muted)!important;font-size:13px}
+.v4.is-crawl section{position:relative;padding:72px 0 48px!important;outline:1px dashed #9AA79F;outline-offset:-10px}
+.v4.is-crawl section::before{content:'<section id="' attr(id) '">';position:absolute;top:22px;left:var(--pad);font-size:12.5px;color:var(--plum)}
+.v4.is-crawl .v4-hero::after{content:none}
+.v4.is-crawl :where(h1,h2,h3){font-size:clamp(20px,2.4cqw,30px)!important;line-height:1.3!important;font-weight:650!important;max-width:none}
+.v4.is-crawl h3{font-size:17px!important}
+.v4.is-crawl h1::before{content:'<h1> ';color:var(--plum);font-weight:400}
+.v4.is-crawl h2::before{content:'<h2> ';color:var(--plum);font-weight:400}
+.v4.is-crawl h3::before{content:'<h3> ';color:var(--plum);font-weight:400}
+.v4.is-crawl a[href]{color:var(--teal2)!important;text-decoration:underline}
+.v4.is-crawl a[href]::after{content:'  → ' attr(href);color:var(--muted);font-size:12px;text-decoration:none;overflow-wrap:anywhere}
+.v4.is-crawl .v4-head a::after,.v4.is-crawl .v4-mnav a::after{content:none!important}
+.v4.is-crawl button::before{content:'<button> ';color:var(--plum)}
+.v4.is-crawl .v4-btn,.v4.is-crawl .v4-pill{min-height:0;padding:4px 10px;border:1px dashed #9AA79F!important;border-radius:0!important;background:transparent!important;color:var(--teal2)!important;transform:none!important}
+.v4.is-crawl .v4-crawlbtn{border-style:dashed;border-radius:0}
+.v4.is-crawl .v4-h1 .ln>span{transform:none!important}
+.v4.is-crawl .v4-h1{margin-top:0}
+.v4.is-crawl .v4-chip{background:none;padding:0}
+.v4.is-crawl .v4-stage{height:auto}
+.v4.is-crawl .v4-portrait{position:static;transform:none;width:auto;background:none;-webkit-mask-image:none;mask-image:none;overflow:visible}
+.v4.is-crawl .v4-search{height:auto;border:0;padding:0;margin-top:16px}
+.v4.is-crawl .v4-qbox{display:none}
+.v4.is-crawl .v4-mq{-webkit-mask-image:none;mask-image:none}
+.v4.is-crawl .v4-mq-row{width:auto}
+.v4.is-crawl .v4-mq-set{flex-wrap:wrap}
+.v4.is-crawl .v4-scrub-p,.v4.is-crawl .v4-feat-n,.v4.is-crawl .v4-st-n,.v4.is-crawl .v4-big{font-size:22px!important;font-weight:650!important;line-height:1.35!important}
+.v4.is-crawl .v4-sc{color:var(--ink)!important}
+.v4.is-crawl .v4-feat,.v4.is-crawl .v4-svc,.v4.is-crawl .v4-pnl{display:block}
+.v4.is-crawl .v4-st,.v4.is-crawl .v4-pnl,.v4.is-crawl .v4-tab,.v4.is-crawl .v4-form,.v4.is-crawl .v4-bw{border:1px dashed #9AA79F!important}
+.v4.is-crawl .v4-st{min-height:0}
+.v4.is-crawl .v4-tab{min-height:0;margin:4px 0}
+.v4.is-crawl .v4-case{position:relative!important;top:auto!important}
+.v4.is-crawl .v4-ans .w{opacity:1!important}
+.v4.is-crawl .v4-sig{display:none}
+.v4.is-crawl .v4-tc{min-height:0;padding:10px 6px;background:transparent}
+.v4.is-crawl .v4-rank{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0;padding:10px 0;border-radius:0}
+.v4.is-crawl .v4-rank-v .v4-sr{display:inline;margin:0 4px 0 0;padding:0;border:0;font-size:inherit}
+.v4.is-crawl .v4-need.is-on{background:transparent!important;border-color:var(--ink)!important;text-decoration:underline}
+.v4-report{position:fixed;right:16px;bottom:16px;z-index:70;width:min(360px,calc(100% - 32px));padding:18px 18px 12px;border:1.5px solid var(--ink);border-radius:16px;background:#FFFFFF;color:var(--ink);font-size:14px;line-height:1.55}
+.v4-report h2{margin:0;font-size:15px!important;font-weight:700!important}
+.v4-report h2::before{content:none!important}
+.v4-report ul{margin:10px 0 0;padding:0 0 0 18px}
+.v4-report p{margin:10px 0 0;color:var(--muted)!important}
+.v4-rep-acts{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px}
+.v4-report .v4-linkbtn{padding:0;font-size:14px}
+.v4.is-crawl .v4-report button::before{content:none}
+@container v4 (max-width:600px){.v4-report{left:10px;right:10px;bottom:10px;width:auto;padding:12px 14px 8px;font-size:13px}.v4-report ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;margin-top:6px;padding:0;list-style:none}.v4-report p{display:none}.v4-report h2{font-size:14px!important}.v4-report .v4-linkbtn{min-height:36px;font-size:13px}.v4-rep-acts{gap:0 14px;margin-top:2px}}
+
+/* preloader: the full name, which then flies into the header */
+.v4z{container:v4 / inline-size;min-height:100%}
+html.v4-lock,html.v4-lock body{overflow:hidden}
+.v4.is-pre .v4-brand span{opacity:0}
+.v4 .v4-brand span{transition:opacity .35s ease}
+.v4.is-pre .v4-hero *{animation-play-state:paused!important}
+.v4-pre{position:fixed;inset:0;z-index:200;pointer-events:auto;animation:v4-presafe .6s ease 7s forwards}
+@keyframes v4-presafe{to{opacity:0;visibility:hidden}}
+.v4-pre-bg{position:absolute;inset:0;background:var(--forest2);transition:transform 1s cubic-bezier(.76,0,.2,1)}
+.v4-pre-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad)}
+.v4-pre-name{position:relative;width:max-content;max-width:none;margin:0 auto;color:var(--on-forest);font-size:min(11cqw,164px);font-weight:700;letter-spacing:-.01em;line-height:1;white-space:nowrap;transform-origin:0 0;will-change:transform}
+.v4-pre-name .w{display:inline-block;overflow:hidden;padding:0 .02em .14em;margin:0 -.02em -.14em;vertical-align:top}
+.v4-pre-name .w>span{display:inline-block;animation:v4-rise .95s cubic-bezier(.16,.84,.24,1) backwards}
+.v4-pre-name .w:nth-child(2)>span{animation-delay:.08s}
+.v4-pre-name .w:nth-child(3)>span{animation-delay:.16s}
+.v4-pre-meta{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(28px,5cqw,56px);display:flex;align-items:flex-end;justify-content:space-between;gap:20px;color:var(--on-forest2);font-size:15.5px;font-weight:560;transition:opacity .35s ease}
+.v4-pre-n{color:var(--mint);font-size:clamp(40px,6cqw,88px);font-weight:760;font-stretch:110%;letter-spacing:-.04em;line-height:.85;font-variant-numeric:tabular-nums}
+.v4-pre-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(159,227,197,.18);transition:opacity .35s ease}
+.v4-pre-bar i{display:block;height:100%;background:var(--mint);transform-origin:0 50%;transform:scaleX(0)}
+.v4-pre.is-fly{pointer-events:none}
+.v4-pre.is-fly .v4-pre-bg{transform:translateY(101%)}
+.v4-pre.is-fly .v4-pre-meta,.v4-pre.is-fly .v4-pre-bar{opacity:0}
+.v4-pre.is-fly .v4-pre-name{color:var(--ink);transition:transform 1s cubic-bezier(.76,0,.2,1),color .2s linear .36s}
+.v4-pre.is-quick{opacity:0;transition:opacity .4s ease}
+.v4.is-crawl .v4-pre{display:none}
+@container v4 (max-width:640px){.v4-pre-meta{font-size:14px}}
+
+@media (prefers-reduced-motion:reduce){
+  .v4 *,.v4 *::before,.v4 *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  html{scroll-behavior:auto}
+  .v4-sig.arm{clip-path:none}
+  .v4-ans .w{opacity:1}
+  .v4-sc{color:var(--ink)}
+  .v4 .v4-mq-row{animation:none!important}
+  .v4 .v4-mq{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+}
+
+/* live demos and hero card parts, carried over from v2 */
+.rr-chip{transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+.rr-chip:hover{border-color:#2B7A6B!important}
+.rr-chip.is-on{background:#13231F!important;color:#FAFAF6!important;border-color:#13231F!important}
+@container v4 (max-width:560px){
+.rr-pad{padding:24px!important}
+.rr-chip2{display:none}
+.rr-qs{font-size:13px!important}
+}
+.rr-pos{display:inline-block;--h:26px;height:var(--h);width:46px;overflow:hidden;font-weight:800;font-size:18px;text-align:center;vertical-align:middle}
+.rr-pos b{display:block;height:var(--h);line-height:var(--h);font-weight:800}
+.rr-posin{display:block;animation:rr-posup 6s steps(4,end) infinite}
+.rr-up{color:#2B7A6B;font-size:12px;font-weight:800;animation:rr-bobx 1.6s ease-in-out infinite}
+.rr-sv.arm .rr-area,.rr-sv.arm .rr-sdot{opacity:0}
+.rr-sv.arm.in .rr-area,.rr-sv.arm.in .rr-sdot{opacity:1;transition:opacity .8s 1.6s}
+.rr-demo{margin-top:22px;border:1.5px solid #13231F;border-radius:16px;background:#F0F5F0;overflow:hidden}
+.rr-demo-h{display:flex;align-items:center;gap:9px;padding:8px 14px;border-bottom:1.5px solid #13231F;background:#fff;font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.rr-live{width:8px;height:8px;border-radius:50%;background:#E5484D;animation:rr-livep 1.4s ease-out infinite}
+.rr-demo-b{padding:14px;min-height:150px;display:flex;flex-direction:column;justify-content:center;font-size:14.5px}
+.rr-rk{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px dashed #C7D3C9}
+.rr-rk:last-child{border:0}
+.rr-ck{display:flex;align-items:center;gap:10px;padding:4px 0;font-weight:600}
+.rr-ckb{font-style:normal;width:20px;height:20px;border-radius:50%;background:#2B7A6B;color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;animation:rr-ckp 7s ease infinite;animation-delay:calc(var(--i) * .8s)}
+.rr-scan{position:absolute;left:-6px;right:-6px;height:2px;background:#2B7A6B;box-shadow:0 0 12px #2B7A6B;animation:rr-scan 3.5s ease-in-out infinite alternate}
+.rr-snip{position:relative;height:112px}
+.rr-snip-a,.rr-snip-b{position:absolute;left:0;right:0;top:0;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid #D3DED5}
+.rr-snip-a{animation:rr-fa 8s ease-in-out infinite}
+.rr-snip-b{animation:rr-fb 8s ease-in-out infinite}
+.rr-chip{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:#E9F0EA;font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:600;letter-spacing:.04em}
+.rr-snip .rr-chip{position:absolute;right:12px;top:10px}
+.rr-su{font-size:12px;color:#56645E}
+.rr-st1{margin-top:2px;font-size:18px;font-weight:700;color:#2B7A6B}
+.rr-sd{margin-top:2px;font-size:13.5px;line-height:1.4;color:#4A5853}
+.rr-map{position:relative;flex:1.2;min-height:118px;border:1px solid #D3DED5;border-radius:12px;background:#E3ECE4;background-image:linear-gradient(#fff 3px,transparent 3px),linear-gradient(90deg,#fff 3px,transparent 3px);background-size:46px 46px;overflow:hidden}
+.rr-pin{position:absolute;width:16px;height:16px;border-radius:50% 50% 50% 0;background:#13231F;transform:rotate(-45deg);animation:rr-drop 3.4s cubic-bezier(.3,1.5,.5,1) infinite;animation-delay:var(--d)}
+.rr-pin1{background:#2B7A6B}
+.rr-pin1::after{content:"";position:absolute;left:-6px;top:-6px;right:-6px;bottom:-6px;border-radius:50%;border:2px solid #2B7A6B;animation:rr-livep 1.6s ease-out infinite}
+.rr-mp{padding:7px 10px;border-radius:10px;background:#fff;border:1px solid #D3DED5;font-weight:600;font-size:13.5px}
+.rr-mp b{color:#56645E;margin-right:4px}
+.rr-mp1{background:#2B7A6B;border-color:#2B7A6B;color:#fff}
+.rr-mp1 b{color:#fff}
+.rr-prod{flex:none;width:112px}
+.rr-prod-i{height:64px;border-radius:12px;background:linear-gradient(135deg,#8FD3C2,#EAD8BF)}
+.rr-atc{margin-top:8px;padding:6px 0;border-radius:8px;background:#13231F;color:#fff;text-align:center;font-size:12px;font-weight:700;animation:rr-atc 2.4s ease-in-out infinite}
+.rr-gb{display:flex;align-items:flex-end;gap:6px;height:70px;margin-top:8px}
+.rr-gb i{flex:1;background:#2B7A6B;border-radius:4px 4px 2px 2px;transform-origin:50% 100%;animation:rr-grow 4.5s ease-in-out infinite;animation-delay:calc(var(--i) * .15s)}
+.rr-flow{animation:rr-dash 1.2s linear infinite}
+.rr-mini{padding:8px 10px;border:1.5px solid #13231F;border-radius:12px;background:#fff}
+.rr-mini-l{font-family:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#56645E}
+.rr-mini-v{display:flex;align-items:center;gap:3px;margin-top:2px;font-size:24px;font-weight:800;font-stretch:80%;line-height:1}
+.rr-mini .rr-pos{--h:30px;width:auto;min-width:30px;font-size:24px;text-align:left}
+.rr-lnk{opacity:0;animation:rr-lnk 6s ease-in-out infinite,rr-dash 1.2s linear infinite;animation-delay:calc(var(--i) * .7s),0s}
+.rr-hub{animation:rr-hubp 6s ease-in-out infinite}
+.rr-hub{transform-box:fill-box;transform-origin:center}
+.rr-ph{position:relative;width:76px;height:128px;border:2px solid #13231F;border-radius:16px;background:linear-gradient(160deg,#8FD3C2,#EAD8BF);overflow:hidden}
+.rr-play{position:absolute;left:50%;top:50%;width:0;height:0;margin:-12px 0 0 -8px;border-left:20px solid #13231F;border-top:12px solid transparent;border-bottom:12px solid transparent;animation:rr-pp 1.6s ease-in-out infinite}
+.rr-rec{position:absolute;left:8px;top:8px;width:8px;height:8px;border-radius:50%;background:#E5484D;animation:rr-blink 1s steps(2) infinite}
+.rr-ph-bar{position:absolute;left:8px;right:8px;bottom:8px;height:4px;border-radius:2px;background:rgba(19,35,31,.2);overflow:hidden}
+.rr-ph-bar i{display:block;height:100%;background:#13231F;animation:rr-prog 4s linear infinite}
+.rr-hr{position:absolute;right:10px;bottom:20px;color:#E5484D;font-size:14px;opacity:0;animation:rr-hrf 3.2s ease-in infinite;animation-delay:var(--d)}
+.rr-sale{position:absolute;bottom:60px;padding:2px 8px;border-radius:999px;background:#2B7A6B;color:#fff;font-size:11px;font-weight:800;opacity:0;animation:rr-salef 3.6s ease-out infinite;animation-delay:var(--d)}
+.rr-sk{height:9px;margin-bottom:8px;border-radius:5px;background:#E3ECE4}
+.rr-chipw{display:inline-flex;align-items:center;gap:.14em;padding:0 .2em 0 .1em;border-radius:.3em;background:rgba(143,211,194,.45);box-shadow:0 10px 30px rgba(43,122,107,.18);font-style:normal;color:#13231F}
+.rr-chipi{display:inline-flex;align-items:center;justify-content:center;width:.62em;height:.62em;border-radius:.2em;background:#13231F}
+.rr-skm{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.rr-skr{display:flex;width:max-content;gap:14px;padding-right:14px;animation:rr-skm 46s linear infinite}
+.rr-skr-r{animation-direction:reverse}
+.rr-skm:hover .rr-skr{animation-play-state:paused}
+.rr-skp{display:inline-flex;align-items:center;gap:12px;padding:13px 24px 13px 20px;border:1.5px solid #D3DED5;border-radius:999px;background:#fff;color:#66726C;font-size:19px;font-weight:700;font-stretch:90%;letter-spacing:-0.01em;white-space:nowrap;filter:grayscale(1);transition:color .25s,border-color .25s,transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.rr-skp:hover{color:#13231F;border-color:#13231F;transform:translateY(-4px);box-shadow:4px 4px 0 #2B7A6B}
+.rr-skp:hover svg{color:#2B7A6B}
+@container v4 (max-width:600px){.rr-skp{padding:10px 18px 10px 14px;font-size:16px;gap:9px}.rr-skr{animation-duration:34s}}
+.rr-demo-h{font-size:12px}
+.rr-chip{font-size:12px}
+.rr-fc .rr-chip{font-size:11px}
+@container v4 (max-width:560px){
+  .rr-lnkdemo{flex-direction:column!important;align-items:stretch!important;gap:10px!important}
+  .rr-lnkdemo>svg{height:auto;aspect-ratio:330 / 150}
+  .rr-lnkdemo>div{width:auto!important;flex-direction:row!important}
+  .rr-lnkdemo .rr-mini{flex:1 1 0}
+  .rr-storedemo{flex-wrap:wrap!important;row-gap:12px!important;gap:14px!important}
+  .rr-storedemo .rr-prod{width:96px}
+  .rr-storedemo>div:nth-child(2){flex:1 1 130px!important}
+  .rr-infdemo{flex-wrap:wrap!important;row-gap:12px!important;gap:10px!important}
+  .rr-infdemo>svg{width:26px}
+  .rr-infdemo>div:nth-child(3){flex:1 1 130px!important}
+}
+@keyframes rr-atc{0%,60%,100%{transform:none;background:#13231F}70%{transform:scale(.94);background:#2B7A6B}80%{transform:scale(1.04)}}
+@keyframes rr-blink{50%{opacity:.2}}
+@keyframes rr-bobx{50%{transform:translateY(-6px)}}
+@keyframes rr-ckp{0%{opacity:.15;transform:scale(.5)}6%,86%{opacity:1;transform:none}100%{opacity:.15;transform:scale(.5)}}
+@keyframes rr-dash{to{stroke-dashoffset:-24}}
+@keyframes rr-drop{0%{opacity:0;margin-top:-40px}18%,88%{opacity:1;margin-top:0}100%{opacity:0;margin-top:0}}
+@keyframes rr-fa{0%,42%{opacity:1;transform:none}52%,92%{opacity:0;transform:translateY(-10px)}100%{opacity:1;transform:none}}
+@keyframes rr-fb{0%,42%{opacity:0;transform:translateY(10px)}52%,92%{opacity:1;transform:none}100%{opacity:0;transform:translateY(10px)}}
+@keyframes rr-grow{
+from{transform:scaleX(0)}
+to{transform:scaleX(1)}
+}
+@keyframes rr-hrf{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-70px)}}
+@keyframes rr-hubp{0%,100%{transform:scale(1)}45%{transform:scale(1.06)}}
+@keyframes rr-livep{0%{box-shadow:0 0 0 0 rgba(229,72,77,.6)}100%{box-shadow:0 0 0 9px rgba(229,72,77,0)}}
+@keyframes rr-lnk{0%{opacity:0}8%,92%{opacity:1}100%{opacity:0}}
+@keyframes rr-posup{0%,8%{transform:none}78%,100%{transform:translateY(calc(var(--h) * -4))}}
+@keyframes rr-pp{50%{transform:scale(1.18)}}
+@keyframes rr-prog{from{width:0}to{width:100%}}
+@keyframes rr-salef{0%{opacity:0;transform:translateY(10px) scale(.7)}15%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+@keyframes rr-scan{from{top:0}to{top:100%}}
+@keyframes rr-skm{to{transform:translateX(-50%)}}
+</style>
+</helmet>
+<div class="v4z">
+<div class="v4 {{ rootCls }}" ref="{{ rootRef }}">
+<sc-if value="{{ preOn }}" hint-placeholder-val="{{ false }}">
+<div class="v4-pre" ref="{{ preRef }}" aria-hidden="true">
+<div class="v4-pre-bg"></div>
+<div class="v4-pre-in">
+<p class="v4-pre-name"><span class="w"><span>Rifat</span></span> <span class="w"><span>Sadat</span></span> <span class="w"><span>Rahi</span></span></p>
+</div>
+<div class="v4-pre-meta"><span>SEO specialist and link builder</span><span class="v4-pre-n">0</span></div>
+<div class="v4-pre-bar"><i></i></div>
+</div>
+</sc-if>
+<header class="v4-head">
+<div class="wrap v4-head-in">
+<a class="v4-brand" href="#top" aria-label="Rifat Sadat Rahi, back to top"><img src="./assets/766827f98bd06d1158011c2a2e2d7d6b.jpg" alt="" width="38" height="38"><span>Rifat Sadat Rahi</span></a>
+<nav class="v4-nav" aria-label="Sections"><a href="#services">Services</a><a href="#ai">AI search</a><a href="#results">Results</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
+<button type="button" class="v4-crawlbtn" aria-pressed="{{ crawlP }}" onClick="{{ toggleCrawl }}"><span class="v4-tg" aria-hidden="true"></span><span class="v4-crawl-l">View as Google</span></button>
+<a class="v4-btn v4-btn-ink" href="#contact">Book a call</a>
+<button type="button" class="v4-menu {{ menuCls }}" aria-label="Menu" aria-expanded="{{ menuExp }}" aria-controls="v4-mnav" onClick="{{ toggleMenu }}"><i></i><i></i></button>
+</div>
+<div class="v4-prog" aria-hidden="true"></div>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<nav id="v4-mnav" class="v4-mnav" aria-label="Sections menu">
+<a href="#skills" onClick="{{ closeMenu }}">Skills</a>
+<a href="#services" onClick="{{ closeMenu }}">Services</a>
+<a href="#results" onClick="{{ closeMenu }}">Results</a>
+<a href="#process" onClick="{{ closeMenu }}">Process</a>
+<a href="#about" onClick="{{ closeMenu }}">About</a>
+<a href="#faq" onClick="{{ closeMenu }}">FAQ</a>
+<a href="#contact" onClick="{{ closeMenu }}">Contact</a>
+<button type="button" class="v4-crawlbtn" aria-pressed="{{ crawlP }}" onClick="{{ toggleCrawl }}"><span class="v4-tg" aria-hidden="true"></span><span>View this page as Google sees it</span></button>
+</nav>
+</sc-if>
+</header>
+<main>
+<section id="top" class="v4-hero" aria-label="Introduction">
+<div class="wrap v4-hero-in">
+<div class="v4-stage">
+<div class="v4-fc o" aria-hidden="true" style="--x:-405px;--y:96px;--r:-11deg;--w:176px;--k:1"><div class="v4-fc-in"><div class="v4-fc-b"><div class="v4-fcl">Organic traffic</div><div class="v4-fcv">+30%</div><svg viewBox="0 0 120 36" width="100%" height="36" fill="none"><path class="v4-fsp" d="M2 32 C20 30 30 24 50 22 S80 14 96 8 S112 4 118 3" stroke="#2B7A6B" stroke-width="3" stroke-linecap="round" stroke-dasharray="200"></path></svg></div></div></div><div class="v4-fc m" aria-hidden="true" style="--x:-222px;--y:44px;--r:-6deg;--w:184px;--k:2"><div class="v4-fc-in"><div class="v4-fc-b"><div class="v4-fcl">New backlink</div><div class="v4-fcv">DR 88</div><div class="v4-sk" style="width: 90%; margin-top: 8px"></div><div class="v4-sk" style="width: 64%"></div><div style="display: flex; align-items: center; justify-content: space-between; margin-top: 4px"><span class="rr-chip">Dofollow</span><span class="v4-live">Live</span></div></div></div></div><div class="v4-fc " aria-hidden="true" style="--x:0px;--y:4px;--r:0deg;--w:262px;--k:0"><div class="v4-fc-in"><div class="v4-fc-b"><div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px"><div class="v4-serp-u">Portfolio › SEO specialist</div><span class="rr-chip" style="flex: none; background: #2B7A6B; color: #FFFFFF">#1</span></div><div class="v4-serp-t">Rifat Sadat Rahi | SEO and Link Building Specialist</div><div style="display: flex; gap: 2px; margin: 6px 0 4px 0"><svg aria-hidden="true" viewBox="0 0 20 20" width="14" height="14" fill="#E0A100"><path d="M10 1.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.3 4.9 17.2 6 11.5 1.7 7.5l5.8-.7z"></path></svg><svg aria-hidden="true" viewBox="0 0 20 20" width="14" height="14" fill="#E0A100"><path d="M10 1.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.3 4.9 17.2 6 11.5 1.7 7.5l5.8-.7z"></path></svg><svg aria-hidden="true" viewBox="0 0 20 20" width="14" height="14" fill="#E0A100"><path d="M10 1.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.3 4.9 17.2 6 11.5 1.7 7.5l5.8-.7z"></path></svg><svg aria-hidden="true" viewBox="0 0 20 20" width="14" height="14" fill="#E0A100"><path d="M10 1.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.3 4.9 17.2 6 11.5 1.7 7.5l5.8-.7z"></path></svg><svg aria-hidden="true" viewBox="0 0 20 20" width="14" height="14" fill="#E0A100"><path d="M10 1.5l2.5 5.3 5.8.7-4.3 4 1.1 5.7L10 14.3 4.9 17.2 6 11.5 1.7 7.5l5.8-.7z"></path></svg></div><div class="v4-sk" style="width: 96%"></div><div class="v4-sk" style="width: 72%; margin-bottom: 0"></div></div></div></div><div class="v4-fc m" aria-hidden="true" style="--x:222px;--y:44px;--r:6deg;--w:184px;--k:3"><div class="v4-fc-in"><div class="v4-fc-b"><div class="v4-fcl">Rank tracker</div><div style="margin-top: 6px; font-size: 13px; font-weight: 600">link building for SaaS</div><div style="display: flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 30px; font-weight: 760; font-stretch: 108%"><span>#</span><span class="rr-pos" style="--h: 38px; width: auto; min-width: 46px; font-size: 30px; text-align: left"><span class="rr-posin"><b>14</b><b>9</b><b>5</b><b>3</b><b>1</b></span></span><span class="rr-up">▲</span></div></div></div></div><div class="v4-fc o" aria-hidden="true" style="--x:405px;--y:96px;--r:11deg;--w:176px;--k:4"><div class="v4-fc-in"><div class="v4-fc-b"><div class="v4-fcl">AI search</div><div style="margin-top: 6px; padding: 8px 10px; border-radius: 12px; background: #E9F0EA; font-size: 12.5px; line-height: 1.4; font-weight: 600">Cited as a trusted source in the answer.</div><div class="v4-sk" style="width: 86%; margin-top: 8px"></div><div style="display: flex; flex-wrap: wrap; gap: 4px"><span class="rr-chip">ChatGPT</span><span class="rr-chip">Perplexity</span></div></div></div></div>
+<div class="v4-portrait"><img src="./assets/692e730b505bf54f84ec3eaed8e9d1e4.jpg" alt="Portrait of Rifat Sadat Rahi" width="473" height="666"><span class="v4-alt">[image] Portrait of Rifat Sadat Rahi</span></div>
+</div>
+<h1 class="v4-h1"><span class="ln"><span>Links and SEO that turn</span></span><span class="ln"><span><span class="v4-chip"><span class="v4-chip-i" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="0.44em" height="0.44em" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></span>search</span> into sales.</span></span></h1>
+<p class="lead">I help SaaS, tech and eCommerce brands grow organic traffic with high-authority link building, technical SEO and content built around search intent.</p>
+<div class="v4-search">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<div class="v4-qbox" aria-hidden="true"><span class="v4-qt">link building for SaaS</span><span class="v4-caret"></span></div>
+<a class="v4-btn v4-btn-ink" href="#contact">Hire me</a>
+</div>
+<p class="v4-serp">About 1 result (0.42 seconds)</p>
+</div>
+<div class="wrap">
+<dl class="v4-facts">
+<div><dt>Services</dt><dd>SEO, link building, AEO and GEO</dd></div>
+<div><dt>Experience</dt><dd>Nearly 4 years</dd></div>
+<div><dt>Timezone</dt><dd>Dhaka, GMT+6</dd></div>
+<div><dt>Availability</dt><dd><span class="v4-dot" aria-hidden="true"></span>Open to new projects</dd></div>
+</dl>
+</div>
+</section>
+<section id="skills" class="v4-skills" aria-labelledby="skills-h">
+<div class="wrap v4-sechead"><h2 id="skills-h" class="d2">Everything it takes to rank.</h2><p class="lead">Pick a skill to jump to the service behind it.</p></div>
+<div class="v4-mq"><div class="v4-mq-row"><div class="v4-mq-set"><a class="v4-pill" href="#svc-5" onClick="{{ go5 }}"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>Link building</a><a class="v4-pill" href="#svc-2" onClick="{{ go2 }}"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg>Technical SEO</a><a class="v4-pill" href="#svc-3" onClick="{{ go3 }}"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h8"></path></svg>On-page SEO</a><a class="v4-pill" href="#svc-4" onClick="{{ go4 }}"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>Local SEO</a><a class="v4-pill" href="#ai"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 3v4M17 5h4"></path></svg>AEO and GEO</a><a class="v4-pill" href="#svc-6" onClick="{{ go6 }}"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path></svg>eCommerce SEO</a><a class="v4-pill" href="#svc-5" onClick="{{ go5 }}"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M22 7l-10 6L2 7"></path></svg>Digital outreach</a><a class="v4-pill" href="#svc-1" onClick="{{ go1 }}"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>Keyword research</a></div><div class="v4-mq-set" aria-hidden="true"><a class="v4-pill" href="#svc-5" onClick="{{ go5 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>Link building</a><a class="v4-pill" href="#svc-2" onClick="{{ go2 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg>Technical SEO</a><a class="v4-pill" href="#svc-3" onClick="{{ go3 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h8"></path></svg>On-page SEO</a><a class="v4-pill" href="#svc-4" onClick="{{ go4 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>Local SEO</a><a class="v4-pill" href="#ai" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 3v4M17 5h4"></path></svg>AEO and GEO</a><a class="v4-pill" href="#svc-6" onClick="{{ go6 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path></svg>eCommerce SEO</a><a class="v4-pill" href="#svc-5" onClick="{{ go5 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M22 7l-10 6L2 7"></path></svg>Digital outreach</a><a class="v4-pill" href="#svc-1" onClick="{{ go1 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>Keyword research</a></div><div class="v4-mq-set" aria-hidden="true"><a class="v4-pill" href="#svc-5" onClick="{{ go5 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>Link building</a><a class="v4-pill" href="#svc-2" onClick="{{ go2 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg>Technical SEO</a><a class="v4-pill" href="#svc-3" onClick="{{ go3 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M8 13h8M8 17h8"></path></svg>On-page SEO</a><a class="v4-pill" href="#svc-4" onClick="{{ go4 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>Local SEO</a><a class="v4-pill" href="#ai" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"></path><path d="M19 3v4M17 5h4"></path></svg>AEO and GEO</a><a class="v4-pill" href="#svc-6" onClick="{{ go6 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path></svg>eCommerce SEO</a><a class="v4-pill" href="#svc-5" onClick="{{ go5 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M22 7l-10 6L2 7"></path></svg>Digital outreach</a><a class="v4-pill" href="#svc-1" onClick="{{ go1 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>Keyword research</a></div></div></div>
+<div class="v4-mq v4-mq-rev"><div class="v4-mq-row"><div class="v4-mq-set"><a class="v4-pill" href="#svc-1" onClick="{{ go1 }}"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>Content strategy</a><a class="v4-pill" href="#ai"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"></path></svg>Schema markup</a><a class="v4-pill" href="#svc-2" onClick="{{ go2 }}"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>Site audits</a><a class="v4-pill" href="#svc-5" onClick="{{ go5 }}"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>Competitor analysis</a><a class="v4-pill" href="#svc-7" onClick="{{ go7 }}"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Influencer outreach</a><a class="v4-pill" href="#process"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg>Reporting</a><a class="v4-pill" href="#svc-4" onClick="{{ go4 }}"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>Google Maps ranking</a><a class="v4-pill" href="#svc-5" onClick="{{ go5 }}"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>Link prospecting</a></div><div class="v4-mq-set" aria-hidden="true"><a class="v4-pill" href="#svc-1" onClick="{{ go1 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>Content strategy</a><a class="v4-pill" href="#ai" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"></path></svg>Schema markup</a><a class="v4-pill" href="#svc-2" onClick="{{ go2 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>Site audits</a><a class="v4-pill" href="#svc-5" onClick="{{ go5 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>Competitor analysis</a><a class="v4-pill" href="#svc-7" onClick="{{ go7 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Influencer outreach</a><a class="v4-pill" href="#process" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg>Reporting</a><a class="v4-pill" href="#svc-4" onClick="{{ go4 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>Google Maps ranking</a><a class="v4-pill" href="#svc-5" onClick="{{ go5 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>Link prospecting</a></div><div class="v4-mq-set" aria-hidden="true"><a class="v4-pill" href="#svc-1" onClick="{{ go1 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>Content strategy</a><a class="v4-pill" href="#ai" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"></path></svg>Schema markup</a><a class="v4-pill" href="#svc-2" onClick="{{ go2 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>Site audits</a><a class="v4-pill" href="#svc-5" onClick="{{ go5 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>Competitor analysis</a><a class="v4-pill" href="#svc-7" onClick="{{ go7 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Influencer outreach</a><a class="v4-pill" href="#process" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg>Reporting</a><a class="v4-pill" href="#svc-4" onClick="{{ go4 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>Google Maps ranking</a><a class="v4-pill" href="#svc-5" onClick="{{ go5 }}" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>Link prospecting</a></div></div></div>
+</section>
+<section id="numbers" class="v4-sec" aria-labelledby="numbers-h">
+<div class="wrap">
+<div class="v4-scrub"><p class="v4-scrub-p"><span class="v4-sc">I</span> <span class="v4-sc">build</span> <span class="v4-sc v4-sh">links</span> <span class="v4-sc">that</span> <span class="v4-sc">move</span> <span class="v4-sc v4-sh">rankings,</span> <span class="v4-sc">and</span> <span class="v4-sc v4-sh">rankings</span> <span class="v4-sc">that</span> <span class="v4-sc">move</span> <span class="v4-sc v4-sh">revenue,</span> <span class="v4-sc">for</span> <span class="v4-sc">SaaS,</span> <span class="v4-sc">tech</span> <span class="v4-sc">and</span> <span class="v4-sc">eCommerce</span> <span class="v4-sc">brands.</span></p></div>
+<div class="v4-sechead"><h2 id="numbers-h" class="d2">The numbers behind the work</h2><p class="lead">Every figure here comes from real projects at agencies, SaaS startups and freelance clients.</p></div>
+<div class="v4-feat">
+<div>
+<p class="v4-feat-n"><span class="v4-count" data-to="1200">1,200</span>+</p>
+<p class="v4-feat-l">organic sessions in 90 days for StepCapture, a brand-new B2B SaaS</p>
+<p class="v4-feat-note">2.03K search clicks and 90K impressions in the same three months. The curve's shape is illustrative; the totals are real.</p>
+</div>
+<figure class="v4-chart">
+<svg viewBox="0 0 1200 380" preserveAspectRatio="none" role="img" aria-label="Line chart of organic sessions rising from zero to more than 1,200 over 90 days" style="height: clamp(200px, 24vw, 340px)">
+<defs><linearGradient id="v4-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FE3C5" stop-opacity="0.34"></stop><stop offset="1" stop-color="#9FE3C5" stop-opacity="0"></stop></linearGradient></defs>
+<line class="v4-gl" x1="0" x2="1200" y1="44" y2="44"></line><line class="v4-gl" x1="0" x2="1200" y1="126" y2="126"></line><line class="v4-gl" x1="0" x2="1200" y1="208" y2="208"></line><line class="v4-gl" x1="0" x2="1200" y1="290" y2="290"></line><line class="v4-gl" x1="0" x2="1200" y1="372" y2="372"></line>
+<path class="v4-area" d="M4 372 C 180 370, 300 364, 420 350 S 640 302, 760 254 S 980 142, 1080 94 S 1170 50, 1196 44 L1196 380 L4 380 Z" fill="url(#v4-grad)"></path>
+<path class="v4-line" d="M4 372 C 180 370, 300 364, 420 350 S 640 302, 760 254 S 980 142, 1080 94 S 1170 50, 1196 44" vector-effect="non-scaling-stroke"></path>
+<g class="v4-end"><circle cx="1196" cy="44" r="16" fill="rgba(159,227,197,0.22)"></circle><circle cx="1196" cy="44" r="7" fill="#9FE3C5"></circle></g>
+</svg>
+<div class="v4-xaxis" aria-hidden="true"><span>Day 0</span><span>Day 30</span><span>Day 60</span><span>Day 90</span></div>
+<span class="v4-alt">[chart] Organic sessions rising from zero to more than 1,200 over 90 days</span>
+</figure>
+</div>
+<ul class="v4-stats">
+<li class="v4-st"><div><p class="v4-st-n"><span class="v4-count" data-to="50">50</span>+</p><p class="v4-st-l">high-quality backlinks delivered every month</p></div><div class="v4-vis" aria-hidden="true"><div class="v4-bars"><i style="--i:0;--h:22%"></i><i style="--i:1;--h:30%"></i><i style="--i:2;--h:26%"></i><i style="--i:3;--h:40%"></i><i style="--i:4;--h:36%"></i><i style="--i:5;--h:52%"></i><i style="--i:6;--h:48%"></i><i style="--i:7;--h:62%"></i><i style="--i:8;--h:58%"></i><i style="--i:9;--h:74%"></i><i style="--i:10;--h:70%"></i><i style="--i:11;--h:86%"></i><i style="--i:12;--h:92%"></i><i style="--i:13;--h:100%"></i></div></div></li>
+<li class="v4-st"><div><p class="v4-st-n">DR <span class="v4-count" data-to="60">60</span>+</p><p class="v4-st-l">typical authority of the sites I place links on</p></div><div class="v4-vis v4-ring" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64" fill="none"><circle cx="32" cy="32" r="26" stroke="currentColor" stroke-opacity="0.2" stroke-width="7"></circle><circle class="v4-ring2" cx="32" cy="32" r="26" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-dasharray="163.4"></circle></svg><span>60 out of 100</span></div></li>
+<li class="v4-st"><div><p class="v4-st-n"><span class="v4-count" data-to="5000">5,000</span>+</p><p class="v4-st-l">prospects reached through outreach each month</p></div><div class="v4-vis" aria-hidden="true"><div class="v4-dots"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i><i style="--i:15"></i><i style="--i:16"></i><i style="--i:17"></i><i style="--i:18"></i><i style="--i:19"></i><i style="--i:20"></i><i style="--i:21"></i><i style="--i:22"></i><i style="--i:23"></i><i style="--i:24"></i><i style="--i:25"></i><i style="--i:26"></i><i style="--i:27"></i><i style="--i:28"></i><i style="--i:29"></i><i style="--i:30"></i><i style="--i:31"></i><i style="--i:32"></i><i style="--i:33"></i><i style="--i:34"></i><i style="--i:35"></i><i style="--i:36"></i><i style="--i:37"></i><i style="--i:38"></i><i style="--i:39"></i><i style="--i:40"></i><i style="--i:41"></i></div></div></li>
+<li class="v4-st"><div><p class="v4-st-n"><span class="v4-count" data-to="50">50</span>+</p><p class="v4-st-l">eCommerce stores built and launched</p></div><div class="v4-vis" aria-hidden="true"><div class="v4-tiles"><i style="--i:0"><svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12l-1 10H5z"></path><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7"></path></svg></i><i style="--i:1"><svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12l-1 10H5z"></path><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7"></path></svg></i><i style="--i:2"><svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12l-1 10H5z"></path><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7"></path></svg></i><i style="--i:3"><svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12l-1 10H5z"></path><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7"></path></svg></i><i style="--i:4"><svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12l-1 10H5z"></path><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7"></path></svg></i><i style="--i:5"><svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12l-1 10H5z"></path><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7"></path></svg></i><i style="--i:6"><svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12l-1 10H5z"></path><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7"></path></svg></i><i style="--i:7"><svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12l-1 10H5z"></path><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7"></path></svg></i><i style="--i:8"><svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12l-1 10H5z"></path><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7"></path></svg></i><i style="--i:9"><svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h12l-1 10H5z"></path><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7"></path></svg></i></div></div></li>
+<li class="v4-st"><div><p class="v4-st-n"><span class="v4-count" data-to="20">20</span>+</p><p class="v4-st-l">technical SEO audits completed</p></div><div class="v4-vis" aria-hidden="true"><div class="v4-ticks"><i style="--i:0"><svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg></i><i style="--i:1"><svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg></i><i style="--i:2"><svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg></i><i style="--i:3"><svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg></i><i style="--i:4"><svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg></i><i style="--i:5"><svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg></i><i style="--i:6"><svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg></i><i style="--i:7"><svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg></i><i style="--i:8"><svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg></i><i style="--i:9"><svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg></i></div></div></li>
+</ul>
+</div>
+</section>
+<section id="services" class="v4-sec v4-mist" aria-labelledby="services-h">
+<div class="wrap">
+<div class="v4-sechead"><h2 id="services-h" class="d2">What I can do for your website</h2><p class="lead">Pick a service to see what's included, the proof behind it and a live sample of the work.</p></div>
+<div class="v4-svc">
+<button type="button" id="svc-1" class="v4-tab {{ o1 }}" aria-expanded="{{ x1 }}" aria-controls="svc-p1" onClick="{{ pick1 }}"><span class="v4-tab-txt"><span class="v4-tab-t">SEO strategy and growth</span><span class="v4-tab-s">A full plan to grow organic traffic</span></span><span class="v4-tab-a"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"></path></svg></span></button>
+<sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
+<div id="svc-p1" class="v4-pnl" role="region" aria-labelledby="svc-1"><div class="v4-pnl-head"><p class="v4-best">Best for: Businesses that want steady organic growth</p><h3>SEO strategy and growth</h3><p class="v4-desc">A complete search plan that ties keywords, content, links and technical health to the leads and sales you actually want.</p></div><ul class="v4-inc"><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Keyword and competitor research</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Search-intent content plan</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Authority and link roadmap</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Monthly reporting on what moves</span></li></ul><p class="v4-proof"><b>Proof.</b> Took StepCapture from zero SEO to 1,200+ organic sessions in 90 days, with 70 quality backlinks secured.</p><div class="v4-svc-cta"><a class="v4-btn v4-btn-teal" href="#contact" onClick="{{ quote1 }}">Get a quote for this service</a></div><div class="v4-demo"><p class="v4-sr">Illustration: four keywords climbing towards the top positions in a rank tracker.</p><div aria-hidden="true"><div class="rr-demo"><div class="rr-demo-h"><span class="rr-live"></span>Live sample: Rank tracker</div><div class="rr-demo-b"><div class="rr-rk"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">link building for SaaS</span><span style="font-weight:800;font-size:18px">#</span><span class="rr-pos"><span class="rr-posin"><b>14</b><b>9</b><b>5</b><b>3</b><b>1</b></span></span><span class="rr-up">▲</span></div><div class="rr-rk"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">technical SEO audit</span><span style="font-weight:800;font-size:18px">#</span><span class="rr-pos"><span class="rr-posin"><b>22</b><b>15</b><b>9</b><b>5</b><b>2</b></span></span><span class="rr-up">▲</span></div><div class="rr-rk"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">AEO and GEO services</span><span style="font-weight:800;font-size:18px">#</span><span class="rr-pos"><span class="rr-posin"><b>31</b><b>18</b><b>11</b><b>6</b><b>3</b></span></span><span class="rr-up">▲</span></div><div class="rr-rk"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">eCommerce SEO expert</span><span style="font-weight:800;font-size:18px">#</span><span class="rr-pos"><span class="rr-posin"><b>12</b><b>8</b><b>5</b><b>3</b><b>1</b></span></span><span class="rr-up">▲</span></div></div></div></div></div></div>
+</sc-if>
+<button type="button" id="svc-2" class="v4-tab {{ o2 }}" aria-expanded="{{ x2 }}" aria-controls="svc-p2" onClick="{{ pick2 }}"><span class="v4-tab-txt"><span class="v4-tab-t">Technical SEO audits</span><span class="v4-tab-s">Find and fix what holds rankings back</span></span><span class="v4-tab-a"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"></path></svg></span></button>
+<sc-if value="{{ s2 }}" hint-placeholder-val="{{ false }}">
+<div id="svc-p2" class="v4-pnl" role="region" aria-labelledby="svc-2"><div class="v4-pnl-head"><p class="v4-best">Best for: Sites whose traffic has stalled</p><h3>Technical SEO audits</h3><p class="v4-desc">A full health check of crawling, indexing, speed and structure, with a clear, prioritized list of fixes your developer can act on.</p></div><ul class="v4-inc"><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Crawl, index and sitemap review</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Page speed and mobile UX</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Structured data and schema</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Prioritized fix list</span></li></ul><p class="v4-proof"><b>Proof.</b> 20+ technical SEO audits completed for clients, and full indexation of key pages at StepCapture.</p><div class="v4-svc-cta"><a class="v4-btn v4-btn-teal" href="#contact" onClick="{{ quote2 }}">Get a quote for this service</a></div><div class="v4-demo"><p class="v4-sr">Illustration: a site audit ticking off crawl, speed, schema, sitemap and broken-link checks while the health score rises.</p><div aria-hidden="true"><div class="rr-demo"><div class="rr-demo-h"><span class="rr-live"></span>Live sample: Site audit</div><div class="rr-demo-b"><div style="display:flex;gap:18px;align-items:center"><div style="position:relative;flex:1;min-width:0"><div class="rr-scan"></div><div class="rr-ck"><i class="rr-ckb" style="--i:0">✓</i>Crawl and indexing</div><div class="rr-ck"><i class="rr-ckb" style="--i:1">✓</i>Page speed</div><div class="rr-ck"><i class="rr-ckb" style="--i:2">✓</i>Schema markup</div><div class="rr-ck"><i class="rr-ckb" style="--i:3">✓</i>XML sitemap</div><div class="rr-ck"><i class="rr-ckb" style="--i:4">✓</i>Broken links</div></div><div style="flex:none;text-align:center"><div style="font-family: 'Geist Mono', ui-monospace, Menlo, Consolas, monospace;font-size: 12px;letter-spacing:.1em;text-transform:uppercase;color:#56645E">Health score</div><div style="font-size:44px;font-weight:800;font-stretch:78%;line-height:1;color:#2B7A6B;display:flex;justify-content:center"><span class="rr-pos" style="--h:46px;width:auto;min-width:64px;font-size:44px;line-height:46px"><span class="rr-posin"><b>62</b><b>74</b><b>85</b><b>91</b><b>96</b></span></span></div></div></div></div></div></div></div></div>
+</sc-if>
+<button type="button" id="svc-3" class="v4-tab {{ o3 }}" aria-expanded="{{ x3 }}" aria-controls="svc-p3" onClick="{{ pick3 }}"><span class="v4-tab-txt"><span class="v4-tab-t">On-page SEO</span><span class="v4-tab-s">Pages tuned to rank and convert</span></span><span class="v4-tab-a"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"></path></svg></span></button>
+<sc-if value="{{ s3 }}" hint-placeholder-val="{{ false }}">
+<div id="svc-p3" class="v4-pnl" role="region" aria-labelledby="svc-3"><div class="v4-pnl-head"><p class="v4-best">Best for: Sites with good content that still underperform</p><h3>On-page SEO</h3><p class="v4-desc">Page-by-page optimization so every title, heading, internal link and block of copy matches what searchers and answer engines look for.</p></div><ul class="v4-inc"><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Titles, meta and heading fixes</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Content and keyword optimization</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Internal linking structure</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Schema, UX and CTA tuning</span></li></ul><p class="v4-proof"><b>Proof.</b> Tuned UX, CTAs and on-page structure with the StepCapture product team, lifting qualified B2B leads by about 25%.</p><div class="v4-svc-cta"><a class="v4-btn v4-btn-teal" href="#contact" onClick="{{ quote3 }}">Get a quote for this service</a></div><div class="v4-demo"><p class="v4-sr">Illustration: a search snippet rewritten from a generic title into a specific, keyword-led one.</p><div aria-hidden="true"><div class="rr-demo"><div class="rr-demo-h"><span class="rr-live"></span>Live sample: Search snippet</div><div class="rr-demo-b"><div class="rr-snip"><div class="rr-snip-a"><span class="rr-chip">Before</span><div class="rr-su">example.com</div><div class="rr-st1" style="color:#7A8580">Home | Company Name</div><div class="rr-sd">Welcome to our website. We offer many services for you.</div></div><div class="rr-snip-b"><span class="rr-chip" style="background:#2B7A6B;color:#fff">After</span><div class="rr-su">example.com › link-building</div><div class="rr-st1">Link Building for SaaS | Earn DR 60+ Backlinks</div><div class="rr-sd">Editorial links on relevant, high-authority sites. See the process and real results.</div></div></div></div></div></div></div></div>
+</sc-if>
+<button type="button" id="svc-4" class="v4-tab {{ o4 }}" aria-expanded="{{ x4 }}" aria-controls="svc-p4" onClick="{{ pick4 }}"><span class="v4-tab-txt"><span class="v4-tab-t">Local SEO and Google Maps</span><span class="v4-tab-s">Show up when nearby customers search</span></span><span class="v4-tab-a"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"></path></svg></span></button>
+<sc-if value="{{ s4 }}" hint-placeholder-val="{{ false }}">
+<div id="svc-p4" class="v4-pnl" role="region" aria-labelledby="svc-4"><div class="v4-pnl-head"><p class="v4-best">Best for: Venues, clinics, shops and local services</p><h3>Local SEO and Google Maps</h3><p class="v4-desc">Local rankings work that puts your business in front of nearby customers in map results and the local pack.</p></div><ul class="v4-inc"><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Google Business Profile optimization</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Local keyword targeting</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Location page improvements</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Local pack and map visibility</span></li></ul><p class="v4-proof"><b>Proof.</b> Improved local pack rankings and Google Maps visibility for XO Club Dubai.</p><div class="v4-svc-cta"><a class="v4-btn v4-btn-teal" href="#contact" onClick="{{ quote4 }}">Get a quote for this service</a></div><div class="v4-demo"><p class="v4-sr">Illustration: map pins dropping in and XO Club Dubai moving to first place in the local pack.</p><div aria-hidden="true"><div class="rr-demo"><div class="rr-demo-h"><span class="rr-live"></span>Live sample: Map pack</div><div class="rr-demo-b"><div style="display:flex;gap:14px;align-items:stretch"><div class="rr-map"><span class="rr-pin" style="left:22%;top:34%;--d:0s"></span><span class="rr-pin" style="left:62%;top:22%;--d:.5s"></span><span class="rr-pin rr-pin1" style="left:46%;top:58%;--d:1s"></span></div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;justify-content:center"><div class="rr-mp rr-mp1"><b>#1</b> XO Club Dubai</div><div class="rr-mp"><b>#2</b> Nearby competitor</div><div class="rr-mp"><b>#3</b> Nearby competitor</div></div></div></div></div></div></div></div>
+</sc-if>
+<button type="button" id="svc-5" class="v4-tab {{ o5 }}" aria-expanded="{{ x5 }}" aria-controls="svc-p5" onClick="{{ pick5 }}"><span class="v4-tab-txt"><span class="v4-tab-t">Link building and digital outreach</span><span class="v4-tab-s">Editorial links on real, relevant sites</span></span><span class="v4-tab-a"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"></path></svg></span></button>
+<sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}">
+<div id="svc-p5" class="v4-pnl" role="region" aria-labelledby="svc-5"><div class="v4-pnl-head"><p class="v4-best">Best for: SaaS, tech and marketing brands</p><h3>Link building and digital outreach</h3><p class="v4-desc">Authority links earned through guest posts, link insertions, roundups and editorial placements, mostly on DR 60+ sites in your niche.</p></div><ul class="v4-inc"><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Prospecting and outreach at scale</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Guest posts and link insertions</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Competitor backlink gap analysis</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Every link vetted on DR, UR, traffic and relevance</span></li></ul><p class="v4-proof"><b>Proof.</b> Delivering 50+ links a month at OneLittleWeb, with placements on fillout.com (DR 88), tidio.com (DR 87) and veed.io (DR 85).</p><div class="v4-svc-cta"><a class="v4-btn v4-btn-teal" href="#contact" onClick="{{ quote5 }}">Get a quote for this service</a></div><div class="v4-demo"><p class="v4-sr">Illustration: five kinds of editorial links pointing at one site while its ranking climbs.</p><div aria-hidden="true"><div class="rr-demo"><div class="rr-demo-h"><span class="rr-live"></span>Live sample: Many links, one rising site</div><div class="rr-demo-b"><div class="rr-lnkdemo" style="display:flex;align-items:center;gap:8px"><svg viewBox="0 0 330 150" width="100%" height="150" fill="none" style="flex:1 1 60%;min-width:0"><g style="stroke-width:2;stroke-dasharray:5 5"><path class="rr-lnk" style="--i:0" d="M132 16 C200 16 200 76 252 76" stroke="#2B7A6B"></path><path class="rr-lnk" style="--i:1" d="M132 46 C200 46 200 76 252 76" stroke="#2B7A6B"></path><path class="rr-lnk" style="--i:2" d="M132 76 C200 76 200 76 252 76" stroke="#2B7A6B"></path><path class="rr-lnk" style="--i:3" d="M132 106 C200 106 200 76 252 76" stroke="#2B7A6B"></path><path class="rr-lnk" style="--i:4" d="M132 136 C200 136 200 76 252 76" stroke="#2B7A6B"></path></g><g><rect x="0" y="4" width="132" height="24" rx="8" fill="#fff" stroke="#13231F" style="stroke-width:1.3"></rect><text x="10" y="20" fill="#13231F" style="font-size: 12px;font-weight:700">Guest post</text><text x="122" y="20" text-anchor="end" fill="#2B7A6B" style="font-size: 12px;font-weight:800">DR 88</text></g><g><rect x="0" y="34" width="132" height="24" rx="8" fill="#fff" stroke="#13231F" style="stroke-width:1.3"></rect><text x="10" y="50" fill="#13231F" style="font-size: 12px;font-weight:700">Insertion</text><text x="122" y="50" text-anchor="end" fill="#2B7A6B" style="font-size: 12px;font-weight:800">DR 87</text></g><g><rect x="0" y="64" width="132" height="24" rx="8" fill="#fff" stroke="#13231F" style="stroke-width:1.3"></rect><text x="10" y="80" fill="#13231F" style="font-size: 12px;font-weight:700">Editorial</text><text x="122" y="80" text-anchor="end" fill="#2B7A6B" style="font-size: 12px;font-weight:800">DR 85</text></g><g><rect x="0" y="94" width="132" height="24" rx="8" fill="#fff" stroke="#13231F" style="stroke-width:1.3"></rect><text x="10" y="110" fill="#13231F" style="font-size: 12px;font-weight:700">Roundup</text><text x="122" y="110" text-anchor="end" fill="#2B7A6B" style="font-size: 12px;font-weight:800">DR 84</text></g><g><rect x="0" y="124" width="132" height="24" rx="8" fill="#fff" stroke="#13231F" style="stroke-width:1.3"></rect><text x="10" y="140" fill="#13231F" style="font-size: 12px;font-weight:700">Resource</text><text x="122" y="140" text-anchor="end" fill="#2B7A6B" style="font-size: 12px;font-weight:800">DR 81</text></g><circle class="rr-hub" cx="288" cy="76" r="30" fill="#13231F"></circle><text x="288" y="73" text-anchor="middle" fill="#fff" style="font-size: 12px;font-weight:800">Your</text><text x="288" y="87" text-anchor="middle" fill="#fff" style="font-size: 12px;font-weight:800">site</text></svg><div style="flex:none;width:118px;display:flex;flex-direction:column;gap:10px"><div class="rr-mini"><div class="rr-mini-l">Links earned</div><div class="rr-mini-v"><span class="rr-pos" style="--h:30px"><span class="rr-posin"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b></span></span></div></div><div class="rr-mini"><div class="rr-mini-l">Ranking</div><div class="rr-mini-v"><span>#</span><span class="rr-pos" style="--h:30px"><span class="rr-posin"><b>14</b><b>9</b><b>5</b><b>3</b><b>1</b></span></span><span class="rr-up">▲</span></div></div></div></div></div></div></div></div></div>
+</sc-if>
+<button type="button" id="svc-6" class="v4-tab {{ o6 }}" aria-expanded="{{ x6 }}" aria-controls="svc-p6" onClick="{{ pick6 }}"><span class="v4-tab-txt"><span class="v4-tab-t">eCommerce SEO and growth</span><span class="v4-tab-s">More organic shoppers and sales</span></span><span class="v4-tab-a"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"></path></svg></span></button>
+<sc-if value="{{ s6 }}" hint-placeholder-val="{{ false }}">
+<div id="svc-p6" class="v4-pnl" role="region" aria-labelledby="svc-6"><div class="v4-pnl-head"><p class="v4-best">Best for: Online stores and eCommerce platforms</p><h3>eCommerce SEO and growth</h3><p class="v4-desc">SEO, content and campaigns for stores, from product page optimization to email and LinkedIn outreach that converts.</p></div><ul class="v4-inc"><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Product and category page SEO</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Store setup on no-code builders</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Email and LinkedIn campaigns</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Conversion rate optimization</span></li></ul><p class="v4-proof"><b>Proof.</b> At Bitcommerz, helped lift customer acquisition 40% in three months, launched 50+ stores and grew organic traffic by about 30%.</p><div class="v4-svc-cta"><a class="v4-btn v4-btn-teal" href="#contact" onClick="{{ quote6 }}">Get a quote for this service</a></div><div class="v4-demo"><p class="v4-sr">Illustration: an add-to-cart click and customer acquisition bars growing by 40 percent.</p><div aria-hidden="true"><div class="rr-demo"><div class="rr-demo-h"><span class="rr-live"></span>Live sample: Store growth</div><div class="rr-demo-b"><div class="rr-storedemo" style="display:flex;gap:18px;align-items:flex-end"><div class="rr-prod"><div class="rr-prod-i"></div><div style="height:8px;width:70%;background:#D3DED5;border-radius:4px;margin-top:8px"></div><div class="rr-atc">Add to cart</div></div><div style="flex:1;min-width:0"><div style="font-family: 'Geist Mono', ui-monospace, Menlo, Consolas, monospace;font-size: 12px;letter-spacing:.1em;text-transform:uppercase;color:#56645E">Customer acquisition, 3 months</div><div class="rr-gb"><i style="--i:0;height:28%"></i><i style="--i:1;height:36%"></i><i style="--i:2;height:44%"></i><i style="--i:3;height:52%"></i><i style="--i:4;height:70%"></i><i style="--i:5;height:92%"></i></div></div><div class="rr-chip" style="align-self:flex-start;background:#2B7A6B;color:#fff;font-size:13px">+40%</div></div></div></div></div></div></div>
+</sc-if>
+<button type="button" id="svc-7" class="v4-tab {{ o7 }}" aria-expanded="{{ x7 }}" aria-controls="svc-p7" onClick="{{ pick7 }}"><span class="v4-tab-txt"><span class="v4-tab-t">Influencer and KOL outreach</span><span class="v4-tab-s">Creators who send real referral traffic</span></span><span class="v4-tab-a"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"></path></svg></span></button>
+<sc-if value="{{ s7 }}" hint-placeholder-val="{{ false }}">
+<div id="svc-p7" class="v4-pnl" role="region" aria-labelledby="svc-7"><div class="v4-pnl-head"><p class="v4-best">Best for: Brands launching or building awareness</p><h3>Influencer and KOL outreach</h3><p class="v4-desc">End-to-end influencer campaigns, from finding the right creators to getting the content live and paid.</p></div><ul class="v4-inc"><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Creator prospecting and vetting</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Negotiation and briefs</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Content and video delivery</span></li><li><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"></path></svg><span>Payment coordination</span></li></ul><p class="v4-proof"><b>Proof.</b> Led KOL and influencer outreach at StepCapture that grew referral traffic by 25%+.</p><div class="v4-svc-cta"><a class="v4-btn v4-btn-teal" href="#contact" onClick="{{ quote7 }}">Get a quote for this service</a></div><div class="v4-demo"><p class="v4-sr">Illustration: a creator video sending referral traffic that lifts sales by 25 percent.</p><div aria-hidden="true"><div class="rr-demo"><div class="rr-demo-h"><span class="rr-live"></span>Live sample: Creator video, sales go up</div><div class="rr-demo-b"><div class="rr-infdemo" style="display:flex;align-items:center;gap:14px"><div style="flex:none;text-align:center"><div style="width:34px;height:34px;margin:0 auto 6px;border-radius:50%;background:#EAD8BF;border:1.5px solid #13231F;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">C</div><div class="rr-ph"><span class="rr-rec"></span><span class="rr-play"></span><span class="rr-hr" style="--d:0s">♥</span><span class="rr-hr" style="--d:1.1s;right:30px">♥</span><span class="rr-hr" style="--d:2s">♥</span><div class="rr-ph-bar"><i></i></div></div><div style="margin-top:6px;font-family: 'Geist Mono', ui-monospace, Menlo, Consolas, monospace;font-size: 12px;letter-spacing:.1em;text-transform:uppercase;color:#56645E">Creator video</div></div><svg viewBox="0 0 60 20" width="56" height="20" fill="none" style="flex:none"><path class="rr-flow" d="M2 10H52" stroke="#2B7A6B" style="stroke-width:2;stroke-dasharray:6 6"></path><path d="M46 4l8 6-8 6" stroke="#2B7A6B" style="stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></path></svg><div style="flex:1;min-width:0;position:relative"><div style="font-family: 'Geist Mono', ui-monospace, Menlo, Consolas, monospace;font-size: 12px;letter-spacing:.1em;text-transform:uppercase;color:#56645E">Sales and referral traffic</div><div class="rr-gb" style="height:84px"><i style="--i:0;height:22%"></i><i style="--i:1;height:30%"></i><i style="--i:2;height:38%"></i><i style="--i:3;height:52%"></i><i style="--i:4;height:70%"></i><i style="--i:5;height:94%"></i></div><span class="rr-sale" style="--d:0s;left:14%">+1</span><span class="rr-sale" style="--d:1.2s;left:44%">+1</span><span class="rr-sale" style="--d:2.4s;left:72%">+1</span></div><div class="rr-chip" style="flex:none;align-self:flex-start;background:#2B7A6B;color:#fff;font-size:13px">+25%</div></div></div></div></div></div></div>
+</sc-if>
+</div>
+</div>
+</section>
+<section id="ai" class="v4-sec" aria-labelledby="ai-h">
+<div class="wrap v4-ai">
+<div>
+<h2 id="ai-h" class="d2">Built to be quoted, not just ranked</h2>
+<p class="lead" style="margin-top: 22px">Search answers questions directly now. AEO and GEO are already part of how I build SEO from zero, because the work that earns a ranking is the work that earns a mention in the answer above it.</p>
+<ul class="v4-pts"><li class="v4-pt"><h3>Answer engine optimization (AEO)</h3><p>Pages built so an assistant can lift a clear, correct answer: the answer first, clean headings under it, and facts stated plainly enough to quote.</p></li><li class="v4-pt"><h3>Generative engine optimization (GEO)</h3><p>Work aimed at getting your brand named inside generated answers, by earning a place on the sources those answers already pull from.</p></li><li class="v4-pt"><h3>Schema and structured data</h3><p>Markup that tells both search engines and models exactly what a page is, who wrote it and what it claims. Part of every technical audit I run.</p></li><li class="v4-pt"><h3>Authority a model can verify</h3><p>Editorial links from DR 60+ sites in your niche. The same signal that moves rankings is what makes a brand look credible to the models reading the web.</p></li></ul>
+</div>
+<div class="v4-answer">
+<div class="v4-answer-h"><span>Example answer</span><span>1 source</span></div>
+<p class="v4-ask">Who can build DR 60+ links for a SaaS website?</p>
+<p class="v4-ans"><span class="w" style="--w:0">Look</span> <span class="w" style="--w:1">for</span> <span class="w" style="--w:2">a</span> <span class="w" style="--w:3">link</span> <span class="w" style="--w:4">builder</span> <span class="w" style="--w:5">who</span> <span class="w" style="--w:6">places</span> <span class="w" style="--w:7">editorial</span> <span class="w" style="--w:8">links</span> <span class="w" style="--w:9">on</span> <mark><span class="w" style="--w:10">DR</span> <span class="w" style="--w:11">60+</span> <span class="w" style="--w:12">sites</span></mark> <span class="w" style="--w:13">in</span> <span class="w" style="--w:14">your</span> <span class="w" style="--w:15">niche</span> <span class="w" style="--w:16">and</span> <span class="w" style="--w:17">vets</span> <span class="w" style="--w:18">every</span> <span class="w" style="--w:19">site</span> <span class="w" style="--w:20">on</span> <span class="w" style="--w:21">authority,</span> <span class="w" style="--w:22">traffic</span> <span class="w" style="--w:23">and</span> <span class="w" style="--w:24">relevance.</span> <span class="w" style="--w:25">Rifat</span> <span class="w" style="--w:26">Sadat</span> <span class="w" style="--w:27">Rahi</span> <span class="w" style="--w:28">does</span> <span class="w" style="--w:29">this</span> <span class="w" style="--w:30">for</span> <span class="w" style="--w:31">SaaS,</span> <span class="w" style="--w:32">tech</span> <span class="w" style="--w:33">and</span> <span class="w" style="--w:34">marketing</span> <span class="w" style="--w:35">brands,</span> <span class="w" style="--w:36">delivering</span> <span class="w" style="--w:37">50+</span> <span class="w" style="--w:38">links</span> <span class="w" style="--w:39">a</span> <span class="w" style="--w:40">month.</span><span class="v4-cite">1</span></p>
+<div class="v4-src"><img src="./assets/766827f98bd06d1158011c2a2e2d7d6b.jpg" alt="" width="40" height="40"><div><b>1. Rifat Sadat Rahi</b><br><span>SEO and link building specialist, Dhaka</span></div></div>
+<p class="v4-best" style="margin-top: 22px">Where I track how answers mention a brand</p>
+<div class="v4-surf"><span>ChatGPT</span><span>Claude</span><span>Perplexity</span><span>Gemini</span><span>AI Overviews</span><span>Copilot</span></div>
+</div>
+</div>
+</section>
+<section id="results" class="v4-sec v4-dark" aria-labelledby="results-h">
+<div class="wrap">
+<div class="v4-sechead"><h2 id="results-h" class="d2">Real projects, real numbers</h2><p class="lead">A SaaS product built from zero, an eCommerce platform and four years of freelance clients abroad.</p></div>
+<div class="v4-cases">
+<article class="v4-case">
+<div class="v4-case-top"><p class="v4-tag">B2B SaaS, 2025</p><a class="v4-ext" href="https://stepcapture.com" target="_blank" rel="noopener noreferrer">stepcapture.com <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></div>
+<div class="v4-case-grid">
+<div><h3>StepCapture: SEO built from zero</h3><p class="v4-case-body">StepCapture had no SEO presence at all. I built the foundation around search intent, AEO and GEO, fixed the technical basics, earned the first backlinks and ran influencer outreach, then tuned the UX and CTAs with the product team.</p></div>
+<div><p class="v4-big">1,200+</p><p class="v4-big-l">organic sessions within 90 days</p></div>
+</div>
+<ul class="v4-mets"><li class="v4-met"><b>2.03K</b><span>search clicks in 3 months</span></li><li class="v4-met"><b>90K</b><span>impressions in 3 months</span></li><li class="v4-met"><b>70</b><span>high-quality backlinks secured</span></li><li class="v4-met"><b>~25%</b><span>more qualified B2B leads</span></li><li class="v4-met"><b>25%+</b><span>growth in referral traffic</span></li></ul>
+</article>
+<article class="v4-case">
+<div class="v4-case-top"><p class="v4-tag">SaaS eCommerce, 2024 to 2025</p></div>
+<div class="v4-case-grid">
+<div><h3>Bitcommerz: growth across SEO and acquisition</h3><p class="v4-case-body">Owned growth planning across SEO, content, outreach and user acquisition, and built stores for brands like Man Fair, Apple Gadget, La Organika and Voyage.</p></div>
+<div><p class="v4-big">40%</p><p class="v4-big-l">more customer acquisition in 3 months</p></div>
+</div>
+<ul class="v4-mets"><li class="v4-met"><b>~30%</b><span>growth in organic traffic</span></li><li class="v4-met"><b>1,000+</b><span>active users onboarded</span></li><li class="v4-met"><b>50+</b><span>eCommerce stores launched</span></li></ul>
+</article>
+<article class="v4-case">
+<div class="v4-case-top"><p class="v4-tag">Freelance clients, since 2023</p></div>
+<div class="v4-case-grid">
+<div><h3>SEO for brands around the world</h3><p class="v4-case-body">Custom strategies for nightlife, eCommerce, fashion, SaaS and eco-friendly brands, combining technical fixes, content and outreach.</p></div>
+<div><p class="v4-big">35%</p><p class="v4-big-l">organic traffic growth, at best</p></div>
+</div>
+<ul class="v4-mets"><li class="v4-met"><b>~20%</b><span>rise in domain authority</span></li><li class="v4-met"><b>20+</b><span>technical SEO audits</span></li><li class="v4-met"><b>Local</b><span>map pack wins for XO Club Dubai</span></li></ul>
+</article>
+</div>
+</div>
+</section>
+<section id="placements" class="v4-sec" aria-labelledby="pl-h">
+<div class="wrap">
+<div class="v4-sechead"><h2 id="pl-h" class="d2">Links from sites Google already trusts</h2><div><p class="lead">Recent placements for global SaaS, tech and marketing clients, with their Domain Rating from Ahrefs.</p><div style="margin-top: 24px"><a class="v4-btn v4-btn-ink" href="#contact" onClick="{{ linksNeed }}">Get links like these</a></div></div></div>
+<div class="v4-place">
+<div>
+<p class="v4-sr">Illustration: a browser cycling through six of these sites, each showing an editorial link inside an article with its Domain Rating and dofollow status.</p>
+<div class="v4-bw" aria-hidden="true"><div class="v4-bw-bar"><i></i><i></i><i></i><div class="v4-bw-url"><span class="v4-bw-u" style="--i:0">https://fillout.com/blog/…</span><span class="v4-bw-u" style="--i:1">https://tidio.com/blog/…</span><span class="v4-bw-u" style="--i:2">https://veed.io/blog/…</span><span class="v4-bw-u" style="--i:3">https://sender.net/blog/…</span><span class="v4-bw-u" style="--i:4">https://appypie.com/blog/…</span><span class="v4-bw-u" style="--i:5">https://debutify.com/blog/…</span></div></div><div class="v4-bw-tabs"><span class="v4-bw-t" style="--i:0">fillout.com</span><span class="v4-bw-t" style="--i:1">tidio.com</span><span class="v4-bw-t" style="--i:2">veed.io</span><span class="v4-bw-t" style="--i:3">sender.net</span><span class="v4-bw-t" style="--i:4">appypie.com</span><span class="v4-bw-t" style="--i:5">debutify.com</span></div><div class="v4-bw-body"><div class="v4-bw-s" style="--i:0"><div class="v4-sk" style="width: 58%; height: 16px"></div><div class="v4-sk" style="width: 94%"></div><div class="v4-sk" style="width: 80%"></div><p>Teams that grow fastest usually start with <span class="v4-anch">your target keyword</span>, backed by real data and clear next steps.</p><div class="v4-sk" style="width: 88%"></div><div class="v4-bw-chips"><span>DR 88</span><span>Dofollow</span><span>Relevant niche</span><span>Editorial</span></div></div><div class="v4-bw-s" style="--i:1"><div class="v4-sk" style="width: 58%; height: 16px"></div><div class="v4-sk" style="width: 94%"></div><div class="v4-sk" style="width: 80%"></div><p>Teams that grow fastest usually start with <span class="v4-anch">your target keyword</span>, backed by real data and clear next steps.</p><div class="v4-sk" style="width: 88%"></div><div class="v4-bw-chips"><span>DR 87</span><span>Dofollow</span><span>Relevant niche</span><span>Editorial</span></div></div><div class="v4-bw-s" style="--i:2"><div class="v4-sk" style="width: 58%; height: 16px"></div><div class="v4-sk" style="width: 94%"></div><div class="v4-sk" style="width: 80%"></div><p>Teams that grow fastest usually start with <span class="v4-anch">your target keyword</span>, backed by real data and clear next steps.</p><div class="v4-sk" style="width: 88%"></div><div class="v4-bw-chips"><span>DR 85</span><span>Dofollow</span><span>Relevant niche</span><span>Editorial</span></div></div><div class="v4-bw-s" style="--i:3"><div class="v4-sk" style="width: 58%; height: 16px"></div><div class="v4-sk" style="width: 94%"></div><div class="v4-sk" style="width: 80%"></div><p>Teams that grow fastest usually start with <span class="v4-anch">your target keyword</span>, backed by real data and clear next steps.</p><div class="v4-sk" style="width: 88%"></div><div class="v4-bw-chips"><span>DR 84</span><span>Dofollow</span><span>Relevant niche</span><span>Editorial</span></div></div><div class="v4-bw-s" style="--i:4"><div class="v4-sk" style="width: 58%; height: 16px"></div><div class="v4-sk" style="width: 94%"></div><div class="v4-sk" style="width: 80%"></div><p>Teams that grow fastest usually start with <span class="v4-anch">your target keyword</span>, backed by real data and clear next steps.</p><div class="v4-sk" style="width: 88%"></div><div class="v4-bw-chips"><span>DR 81</span><span>Dofollow</span><span>Relevant niche</span><span>Editorial</span></div></div><div class="v4-bw-s" style="--i:5"><div class="v4-sk" style="width: 58%; height: 16px"></div><div class="v4-sk" style="width: 94%"></div><div class="v4-sk" style="width: 80%"></div><p>Teams that grow fastest usually start with <span class="v4-anch">your target keyword</span>, backed by real data and clear next steps.</p><div class="v4-sk" style="width: 88%"></div><div class="v4-bw-chips"><span>DR 81</span><span>Dofollow</span><span>Relevant niche</span><span>Editorial</span></div></div></div></div>
+<p class="v4-bw-cap">Illustrative placement preview. The highlighted row on the right is the site shown. Hover to pause.</p>
+</div>
+<ol class="v4-ranks" aria-label="Placements by Domain Rating">
+<li class="v4-rank v4-sync" style="--dr:88;--i:0;--k:0"><span class="v4-rank-n" aria-hidden="true">#1</span><span class="v4-rank-d">fillout.com</span><span class="v4-bar" aria-hidden="true"><i></i></span><span class="v4-rank-v"><span class="v4-sr">Domain Rating </span>88</span></li>
+<li class="v4-rank v4-sync" style="--dr:87;--i:1;--k:1"><span class="v4-rank-n" aria-hidden="true">#2</span><span class="v4-rank-d">tidio.com</span><span class="v4-bar" aria-hidden="true"><i></i></span><span class="v4-rank-v"><span class="v4-sr">Domain Rating </span>87</span></li>
+<li class="v4-rank v4-sync" style="--dr:85;--i:2;--k:2"><span class="v4-rank-n" aria-hidden="true">#3</span><span class="v4-rank-d">veed.io</span><span class="v4-bar" aria-hidden="true"><i></i></span><span class="v4-rank-v"><span class="v4-sr">Domain Rating </span>85</span></li>
+<li class="v4-rank v4-sync" style="--dr:84;--i:3;--k:3"><span class="v4-rank-n" aria-hidden="true">#4</span><span class="v4-rank-d">sender.net</span><span class="v4-bar" aria-hidden="true"><i></i></span><span class="v4-rank-v"><span class="v4-sr">Domain Rating </span>84</span></li>
+<li class="v4-rank v4-sync" style="--dr:81;--i:4;--k:4"><span class="v4-rank-n" aria-hidden="true">#5</span><span class="v4-rank-d">appypie.com</span><span class="v4-bar" aria-hidden="true"><i></i></span><span class="v4-rank-v"><span class="v4-sr">Domain Rating </span>81</span></li>
+<li class="v4-rank" style="--dr:81;--i:5"><span class="v4-rank-n" aria-hidden="true">#6</span><span class="v4-rank-d">uniqode.com</span><span class="v4-bar" aria-hidden="true"><i></i></span><span class="v4-rank-v"><span class="v4-sr">Domain Rating </span>81</span></li>
+<li class="v4-rank v4-sync" style="--dr:81;--i:6;--k:5"><span class="v4-rank-n" aria-hidden="true">#7</span><span class="v4-rank-d">debutify.com</span><span class="v4-bar" aria-hidden="true"><i></i></span><span class="v4-rank-v"><span class="v4-sr">Domain Rating </span>81</span></li>
+<li class="v4-rank" style="--dr:80;--i:7"><span class="v4-rank-n" aria-hidden="true">#8</span><span class="v4-rank-d">sortlist.com</span><span class="v4-bar" aria-hidden="true"><i></i></span><span class="v4-rank-v"><span class="v4-sr">Domain Rating </span>80</span></li>
+<li class="v4-rank" style="--dr:80;--i:8"><span class="v4-rank-n" aria-hidden="true">#9</span><span class="v4-rank-d">mailmodo.com</span><span class="v4-bar" aria-hidden="true"><i></i></span><span class="v4-rank-v"><span class="v4-sr">Domain Rating </span>80</span></li>
+</ol>
+</div>
+</div>
+</section>
+<section id="process" class="v4-sec v4-dark" aria-labelledby="process-h">
+<div class="wrap">
+<div class="v4-sechead"><h2 id="process-h" class="d2">How we'll work together</h2><div><p class="lead">Find the gaps, agree the plan, do the work, show the results.</p><p class="v4-legend"><i aria-hidden="true"></i>Steps turn purple as you pass them, like visited links.</p></div></div>
+<ol class="v4-steps">
+<li class="v4-step"><span class="v4-step-n" aria-hidden="true">01</span><h3>Audit</h3><p>I review your site, rankings, competitors and backlink profile to find the biggest gaps and quickest wins.</p></li>
+<li class="v4-step"><span class="v4-step-n" aria-hidden="true">02</span><h3>Plan</h3><p>You get a clear keyword, content and link plan tied to your business goals, not vanity metrics.</p></li>
+<li class="v4-step"><span class="v4-step-n" aria-hidden="true">03</span><h3>Build</h3><p>I run the outreach, secure the placements and ship the on-page and technical fixes.</p></li>
+<li class="v4-step"><span class="v4-step-n" aria-hidden="true">04</span><h3>Report</h3><p>Regular reports show every link, its metrics and the progress, so you always know what is working.</p></li>
+</ol>
+</div>
+</section>
+<section id="about" class="v4-sec" aria-labelledby="about-h">
+<div class="wrap v4-about">
+<div>
+<img class="v4-cartoon" src="./assets/766827f98bd06d1158011c2a2e2d7d6b.jpg" alt="Illustrated portrait of Rifat Sadat Rahi" width="196" height="196">
+<span class="v4-alt">[image] Illustrated portrait of Rifat Sadat Rahi</span>
+<h2 id="about-h" class="d2">Hi, I'm Rifat.</h2>
+<p>I've spent nearly four years in SEO, from freelance audits for clients abroad to building search from zero at a SaaS startup and growing an eCommerce platform in Bangladesh.</p>
+<p>Today I'm a link builder at OneLittleWeb, securing placements on DR 60+ sites for global SaaS, tech and marketing brands. I care about links that are relevant, earned and built to last.</p>
+<div class="v4-socials"><a class="v4-ic" href="https://www.linkedin.com/in/rifat-sadat-rahi-77520a332/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a><a class="v4-ic" href="https://wa.me/8801889426535" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path></svg></a><a class="v4-ic" href="mailto:rifatsadatrahi@gmail.com" aria-label="Email" title="Email"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M22 7l-10 6L2 7"></path></svg></a></div>
+</div>
+<ol class="v4-tl" aria-label="Experience">
+<li class="is-now"><p class="v4-tl-y">2026</p><p class="v4-tl-o">OneLittleWeb<span class="v4-now">Now</span></p><p class="v4-tl-r">Link Builder</p><p class="v4-tl-d">Links on DR 60+ sites for global SaaS, tech and marketing clients.</p></li>
+<li class=""><p class="v4-tl-y">2025</p><p class="v4-tl-o">StepCapture</p><p class="v4-tl-r">SEO Manager</p><p class="v4-tl-d">Built SEO from zero for a B2B SaaS product.</p></li>
+<li class=""><p class="v4-tl-y">2024</p><p class="v4-tl-o">Bitcommerz</p><p class="v4-tl-r">Growth Strategist and Digital Marketing Executive</p><p class="v4-tl-d">SEO, content and acquisition for a SaaS eCommerce platform.</p></li>
+<li class=""><p class="v4-tl-y">2023</p><p class="v4-tl-o">Boon Tech</p><p class="v4-tl-r">Link Building Expert</p><p class="v4-tl-d">Link building that grew traffic by 30%.</p></li>
+<li class=""><p class="v4-tl-y">2023</p><p class="v4-tl-o">Freelance</p><p class="v4-tl-r">SEO Specialist</p><p class="v4-tl-d">Audits, local SEO and outreach for international clients.</p></li>
+</ol>
+</div>
+</section>
+<section id="tools" class="v4-tools" aria-labelledby="tools-h">
+<div class="v4-tools-txt">
+<p class="v4-eyebrow">One stack, every task</p>
+<h2 id="tools-h" class="v4-tools-h"><span>My toolkit.</span><span>Every link</span><span>tracked.</span></h2>
+<p class="lead">Research, outreach, tracking and reporting run on 20 tools, so nothing is guessed and every placement has numbers behind it.</p>
+<a class="v4-more" href="#results">See the results <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"></path></svg></a>
+</div>
+<ul class="v4-tgrid" aria-label="Tools"><li class="v4-tc"><img src="./assets/39d025f97e3946d1d33dbcffaca65eaa.svg" alt="Ahrefs logo" width="48" height="48"><span class="v4-tc-n">Ahrefs</span></li><li class="v4-tc" style="--c:#FF642D"><span class="v4-tc-b" aria-hidden="true">S</span><span class="v4-tc-n">SEMrush</span></li><li class="v4-tc"><img src="./assets/d615c5102346c883a6c3ab88d7534d77.jpg" alt="Moz logo" width="48" height="48"><span class="v4-tc-n">Moz</span></li><li class="v4-tc"><img src="./assets/0ebfb259d4dd84af9cdf9320f84fabe7.svg" alt="Screaming Frog logo" width="48" height="48"><span class="v4-tc-n">Screaming Frog</span></li><li class="v4-tc"><img src="./assets/37ca048d63943c4ed5bc250077a2d87a.svg" alt="Google Analytics logo" width="48" height="48"><span class="v4-tc-n">Google Analytics</span></li><li class="v4-tc"><img src="./assets/0b5477c94de4038ef399be85a792293f.svg" alt="Search Console logo" width="48" height="48"><span class="v4-tc-n">Search Console</span></li><li class="v4-tc"><img src="./assets/b5511c89130a29813257f3487165c99e.svg" alt="Tag Manager logo" width="48" height="48"><span class="v4-tc-n">Tag Manager</span></li><li class="v4-tc"><img src="./assets/875e2cdceb2daa8d8dd866e876f7dc82.jpg" alt="Pitchbox logo" width="48" height="48"><span class="v4-tc-n">Pitchbox</span></li><li class="v4-tc"><img src="./assets/98d6c24831e2f3c2817f986bc7288476.png" alt="BuzzStream logo" width="48" height="48"><span class="v4-tc-n">BuzzStream</span></li><li class="v4-tc"><img src="./assets/a9a4377d7b05f54a0edefcb6d6896cd5.svg" alt="Hunter.io logo" width="48" height="48"><span class="v4-tc-n">Hunter.io</span></li><li class="v4-tc"><img src="./assets/3e6d5e36f29119087552735c12f738a4.jpg" alt="Apollo logo" width="48" height="48"><span class="v4-tc-n">Apollo</span></li><li class="v4-tc"><img src="./assets/728cd1bef6823139790b4f64695b6eb3.jpg" alt="Smartlead logo" width="48" height="48"><span class="v4-tc-n">Smartlead</span></li><li class="v4-tc"><img src="./assets/d7444350c9b542c25992ff56fa204adb.svg" alt="Lemlist logo" width="48" height="48"><span class="v4-tc-n">Lemlist</span></li><li class="v4-tc" style="--c:#D93A2B"><span class="v4-tc-b" aria-hidden="true">Z</span><span class="v4-tc-n">ZeroBounce</span></li><li class="v4-tc" style="--c:#0A66C2"><span class="v4-tc-b" aria-hidden="true">in</span><span class="v4-tc-n">Sales Navigator</span></li><li class="v4-tc"><img src="./assets/576fb0ad326565327b07078c53aa08c7.svg" alt="HubSpot logo" width="48" height="48"><span class="v4-tc-n">HubSpot</span></li><li class="v4-tc"><img src="./assets/ad79e58963a3a9247b4c42ec2f5337c1.svg" alt="Trello logo" width="48" height="48"><span class="v4-tc-n">Trello</span></li><li class="v4-tc" style="--c:#191919"><span class="v4-tc-b" aria-hidden="true">N</span><span class="v4-tc-n">Notion</span></li><li class="v4-tc" style="--c:#21759B"><span class="v4-tc-b" aria-hidden="true">W</span><span class="v4-tc-n">WordPress</span></li><li class="v4-tc" style="--c:#7D2AE8"><span class="v4-tc-b" aria-hidden="true">C</span><span class="v4-tc-n">Canva</span></li></ul>
+</section>
+<section id="faq" class="v4-sec v4-mist" aria-labelledby="faq-h">
+<div class="wrap v4-faq">
+<div><h2 id="faq-h" class="d2">Questions clients ask first</h2><p class="lead">Something else on your mind? Write to <a href="mailto:rifatsadatrahi@gmail.com">rifatsadatrahi@gmail.com</a>.</p></div>
+<div class="v4-qs">
+<div class="v4-q {{ fo1 }}"><h3><button type="button" class="v4-q-h" aria-expanded="{{ fx1 }}" aria-controls="faq-a1" onClick="{{ tog1 }}"><span>What kind of sites do your links come from?</span><span class="v4-plus" aria-hidden="true"></span></button></h3><sc-if value="{{ f1 }}" hint-placeholder-val="{{ true }}"><p id="faq-a1" class="v4-q-a">Real, niche-relevant websites, mostly DR 60+. Before I pitch any site, I check its Domain Rating, URL Rating, organic traffic and topical relevance to your business.</p></sc-if></div>
+<div class="v4-q {{ fo2 }}"><h3><button type="button" class="v4-q-h" aria-expanded="{{ fx2 }}" aria-controls="faq-a2" onClick="{{ tog2 }}"><span>Which industries do you work with?</span><span class="v4-plus" aria-hidden="true"></span></button></h3><sc-if value="{{ f2 }}" hint-placeholder-val="{{ false }}"><p id="faq-a2" class="v4-q-a">Mostly SaaS, tech, marketing and eCommerce. As a freelancer I have also worked with nightlife, fashion and eco-friendly brands.</p></sc-if></div>
+<div class="v4-q {{ fo3 }}"><h3><button type="button" class="v4-q-h" aria-expanded="{{ fx3 }}" aria-controls="faq-a3" onClick="{{ tog3 }}"><span>Can you guarantee first-page rankings?</span><span class="v4-plus" aria-hidden="true"></span></button></h3><sc-if value="{{ f3 }}" hint-placeholder-val="{{ false }}"><p id="faq-a3" class="v4-q-a">No honest SEO can guarantee rankings, because Google decides them. What I can promise is a clear plan, quality work and transparent reporting on every link and fix.</p></sc-if></div>
+<div class="v4-q {{ fo4 }}"><h3><button type="button" class="v4-q-h" aria-expanded="{{ fx4 }}" aria-controls="faq-a4" onClick="{{ tog4 }}"><span>How will I know what you have done?</span><span class="v4-plus" aria-hidden="true"></span></button></h3><sc-if value="{{ f4 }}" hint-placeholder-val="{{ false }}"><p id="faq-a4" class="v4-q-a">You get regular reports listing every link with its metrics, the fixes shipped and the progress against your goals.</p></sc-if></div>
+<div class="v4-q {{ fo5 }}"><h3><button type="button" class="v4-q-h" aria-expanded="{{ fx5 }}" aria-controls="faq-a5" onClick="{{ tog5 }}"><span>Do you work with clients outside Bangladesh?</span><span class="v4-plus" aria-hidden="true"></span></button></h3><sc-if value="{{ f5 }}" hint-placeholder-val="{{ false }}"><p id="faq-a5" class="v4-q-a">Yes. I work remotely with clients around the world and have run international outreach campaigns since 2023.</p></sc-if></div>
+</div>
+</div>
+</section>
+<section id="contact" class="v4-sec v4-contact-sec" aria-labelledby="contact-h">
+<div class="wrap v4-contact">
+<div>
+<h2 id="contact-h" class="d2">Let's get your site found.</h2>
+<p class="lead">Tell me about your website and goals. I'll reply with an honest view of where you stand and what I'd do first.</p>
+<div class="v4-clinks">
+<a class="v4-clink" href="mailto:rifatsadatrahi@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M22 7l-10 6L2 7"></path></svg><span>rifatsadatrahi@gmail.com</span></a>
+<a class="v4-clink" href="tel:+8801889426535"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"></path></svg><span>+880 1889 426535</span></a>
+<a class="v4-clink" href="https://www.linkedin.com/in/rifat-sadat-rahi-77520a332/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg><span>Connect on LinkedIn</span></a>
+</div>
+</div>
+<div class="v4-form">
+<form class="{{ formCls }}" onSubmit="{{ submit }}">
+<h3>Request a free consultation</h3>
+<div class="v4-row2">
+<div><label for="v4-name">Your name</label><input class="v4-in" id="v4-name" name="name" type="text" autocomplete="name" placeholder="Jane Smith" required="{{ yes }}"></div>
+<div><label for="v4-email">Email</label><input class="v4-in" id="v4-email" name="email" type="email" autocomplete="email" placeholder="jane@company.com" required="{{ yes }}"></div>
+</div>
+<label for="v4-site">Website</label><input class="v4-in" id="v4-site" name="website" type="text" inputmode="url" placeholder="https://yoursite.com">
+<fieldset><legend>What do you need?</legend><div class="v4-needs"><button type="button" class="v4-need {{ n1 }}" aria-pressed="{{ np1 }}" onClick="{{ need1 }}">Link building</button><button type="button" class="v4-need {{ n2 }}" aria-pressed="{{ np2 }}" onClick="{{ need2 }}">SEO for SaaS</button><button type="button" class="v4-need {{ n3 }}" aria-pressed="{{ np3 }}" onClick="{{ need3 }}">Technical audit</button><button type="button" class="v4-need {{ n4 }}" aria-pressed="{{ np4 }}" onClick="{{ need4 }}">Local SEO</button><button type="button" class="v4-need {{ n5 }}" aria-pressed="{{ np5 }}" onClick="{{ need5 }}">AI search and AEO</button><button type="button" class="v4-need {{ n6 }}" aria-pressed="{{ np6 }}" onClick="{{ need6 }}">Influencer outreach</button><button type="button" class="v4-need {{ n7 }}" aria-pressed="{{ np7 }}" onClick="{{ need7 }}">eCommerce SEO</button><button type="button" class="v4-need {{ n8 }}" aria-pressed="{{ np8 }}" onClick="{{ need8 }}">Not sure yet</button></div></fieldset>
+<label for="v4-goals">Tell me about your goals</label><textarea class="v4-in" id="v4-goals" name="goals" rows="4" placeholder="Where you are now and where you want to be"></textarea>
+<button type="submit" class="v4-btn v4-btn-teal">Draft my request email</button>
+<p class="v4-note">You get a ready-to-send email to rifatsadatrahi@gmail.com. Nothing goes out until you send it.</p>
+</form>
+<sc-if value="{{ drafted }}" hint-placeholder-val="{{ false }}">
+<div>
+<h3>Your email is ready</h3>
+<p class="v4-note" style="margin-top: 8px">Send it from your own inbox and I'll reply there.</p>
+<div class="v4-draft">{{ draft }}</div>
+<div class="v4-draft-acts"><a class="v4-btn v4-btn-teal" href="{{ mailto }}">Open in my email app</a><button type="button" class="v4-btn v4-btn-line" onClick="{{ copy }}">{{ copyLabel }}</button><button type="button" class="v4-linkbtn" onClick="{{ edit }}">Edit details</button></div>
+<p class="v4-note">Email app did not open? Copy the message and send it to rifatsadatrahi@gmail.com.</p>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+</main>
+<footer class="v4-foot">
+<div class="wrap v4-foot-in">
+<div><p class="v4-foot-name">Rifat Sadat Rahi</p><p class="v4-foot-role">SEO and link building specialist in Dhaka, Bangladesh</p></div>
+<nav aria-label="Footer"><a href="#skills">Skills</a><a href="#services">Services</a><a href="#results">Results</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+<div class="v4-foot-meta"><span>© 2026 Rifat Sadat Rahi</span><a href="mailto:rifatsadatrahi@gmail.com">rifatsadatrahi@gmail.com</a><a href="#top">Back to top</a></div>
+</div>
+<p class="v4-sig" aria-hidden="true">Rifat Sadat Rahi</p>
+</footer>
+<sc-if value="{{ showRep }}" hint-placeholder-val="{{ false }}">
+<aside class="v4-report" aria-live="polite" aria-label="Crawl report">
+<h2>What Google reads on this page</h2>
+<ul>
+<li>{{ rep.h1 }} h1, {{ rep.h2 }} h2 and {{ rep.h3 }} h3 headings</li>
+<li>{{ rep.links }} links</li>
+<li>{{ rep.img }} images: {{ rep.described }} described, {{ rep.deco }} decorative</li>
+<li>{{ rep.words }} words of text</li>
+</ul>
+<p>Animations and illustrations are skipped. Their text descriptions are read instead.</p>
+<div class="v4-rep-acts"><button type="button" class="v4-linkbtn" onClick="{{ toggleCrawl }}">Back to the designed page</button><button type="button" class="v4-linkbtn" onClick="{{ hideRep }}">Hide this report</button></div>
+</aside>
+</sc-if>
+<div class="v4-beam" aria-hidden="true"></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.rootRef = React.createRef();
+    this.preRef = React.createRef();
+  }
+  componentDidMount() { try { this.startFx(); } catch (err) {} }
+  componentWillUnmount() {
+    if (this.stopFx) { this.stopFx(); }
+    clearTimeout(this.scanT);
+    document.documentElement.classList.remove('v4-lock');
+  }
+  startFx() {
+    var root = this.rootRef.current;
+    if (!root) { return; }
+    var off = [];
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var on = function (t, ev, fn, o) { t.addEventListener(ev, fn, o); off.push(function () { t.removeEventListener(ev, fn, o); }); };
+    var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
+    var self = this;
+    var timers = [];
+    var later = function (fn, ms) { timers.push(setTimeout(fn, ms)); };
+    off.push(function () { timers.forEach(clearTimeout); });
+
+    // Real phone width. A canvas can draw this board in a 1440px frame and shrink it to fit a phone,
+    // so the page would never see a narrow viewport. When the device is narrower than the frame,
+    // the wrapper is zoomed so the layout is set at the device width and the phone layout applies.
+    var zw = root.parentNode;
+    var fit = function () {
+      if (!zw || !zw.style) { return; }
+      var m = /[?&#]phone=(\d+)/.exec((location.search || '') + (location.hash || ''));
+      var sw = m ? +m[1] : ((window.screen && window.screen.width) || 9999);
+      var ow = m ? +m[1] : (window.outerWidth || sw);
+      var t = Math.min(sw, ow);
+      var iw = document.documentElement.clientWidth || window.innerWidth || 0;
+      var z = (t >= 280 && t < 900 && iw > t * 1.15) ? iw / t : 1;
+      zw.style.zoom = z === 1 ? '' : z.toFixed(4);
+    };
+    fit();
+    on(window, 'resize', fit);
+
+    // preloader: count up while fonts load, then fly the name into the header
+    var pre = this.preRef.current;
+    if (pre) {
+      document.documentElement.classList.add('v4-lock');
+      var nEl = pre.querySelector('.v4-pre-n');
+      var bar = pre.querySelector('.v4-pre-bar i');
+      var nm = pre.querySelector('.v4-pre-name');
+      var fontsOk = false;
+      if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { fontsOk = true; }); } else { fontsOk = true; }
+      later(function () { fontsOk = true; }, 3500);
+      var t0 = performance.now();
+      var dur = reduce ? 450 : 1700;
+      var pr = 0;
+      var finish = function () {
+        document.documentElement.classList.remove('v4-lock');
+        self.setState({ pre: 'done' });
+      };
+      var fly = function () {
+        var tgt = root.querySelector('.v4-brand span');
+        if (reduce || !nm || !tgt || !tgt.offsetWidth) {
+          pre.classList.add('is-quick');
+          later(function () { self.setState({ pre: 'land' }); }, 150);
+          later(finish, 450);
+          return;
+        }
+        var k = (pre.getBoundingClientRect().width / (pre.offsetWidth || 1)) || 1;
+        var a = nm.getBoundingClientRect();
+        var b = tgt.getBoundingClientRect();
+        var sc = b.width / Math.max(1, a.width);
+        var dx = (b.left - a.left) / k;
+        var dy = (b.top + b.height / 2 - a.height * sc / 2 - a.top) / k;
+        pre.classList.add('is-fly');
+        nm.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')';
+        later(function () { self.setState({ pre: 'land' }); }, 960);
+        later(finish, 1350);
+      };
+      // timers, not animation frames: frames can stall while a font stylesheet is still pending
+      var preTick = function () {
+        var q = Math.max(0, Math.min(1, (performance.now() - t0) / dur));
+        if (!fontsOk) { q = Math.min(q, 0.9); }
+        var e = 1 - Math.pow(1 - q, 2.2);
+        if (nEl) { nEl.textContent = String(Math.round(e * 100)); }
+        if (bar) { bar.style.transform = 'scaleX(' + e.toFixed(3) + ')'; }
+        if (q >= 1) { later(fly, reduce ? 0 : 320); return; }
+        pr = setTimeout(preTick, 32);
+      };
+      preTick();
+      off.push(function () { clearTimeout(pr); });
+    }
+
+    // hero search box types real queries
+    var qEl = root.querySelector('.v4-qt');
+    if (qEl && !reduce) {
+      var Q = ['link building for SaaS', 'technical SEO audit', 'DR 60+ backlinks', 'best SEO specialist'];
+      var qi = 0, ci = 0, del = false, tq = 0;
+      var tick = function () {
+        var w = Q[qi];
+        if (!del) {
+          ci += 1; qEl.textContent = w.slice(0, ci);
+          if (ci >= w.length) { del = true; tq = setTimeout(tick, 1700); return; }
+          tq = setTimeout(tick, 52 + Math.random() * 48);
+        } else {
+          ci -= 1; qEl.textContent = w.slice(0, ci);
+          if (ci <= 0) { del = false; qi = (qi + 1) % Q.length; tq = setTimeout(tick, 380); return; }
+          tq = setTimeout(tick, 26);
+        }
+      };
+      qEl.textContent = '';
+      tq = setTimeout(tick, 1400);
+      off.push(function () { clearTimeout(tq); });
+    }
+
+    // marquee rows pause while a finger is on them, so a tapped pill is not moving
+    var mqs = root.querySelectorAll('.v4-mq');
+    var mqT = 0;
+    for (var g = 0; g < mqs.length; g += 1) {
+      (function (el) {
+        on(el, 'touchstart', function () { clearTimeout(mqT); el.classList.add('is-held'); }, { passive: true });
+        var rel = function () { clearTimeout(mqT); mqT = setTimeout(function () { el.classList.remove('is-held'); }, 900); };
+        on(el, 'touchend', rel, { passive: true });
+        on(el, 'touchcancel', rel, { passive: true });
+      })(mqs[g]);
+    }
+    off.push(function () { clearTimeout(mqT); });
+
+    // scroll-linked: progress bar, statement fill, growth chart, process line, nav state
+    var prog = root.querySelector('.v4-prog');
+    var scrub = root.querySelector('.v4-scrub');
+    var words = root.querySelectorAll('.v4-sc');
+    var chart = root.querySelector('.v4-chart');
+    var line = root.querySelector('.v4-line');
+    var area = root.querySelector('.v4-area');
+    var L = 0;
+    if (line && line.getTotalLength) { L = line.getTotalLength(); line.style.strokeDasharray = L + ' ' + L; }
+    var steps = root.querySelector('.v4-steps');
+    var stepEls = root.querySelectorAll('.v4-step');
+    var navs = root.querySelectorAll('.v4-nav a');
+    var upd = function () {
+      var vh = window.innerHeight || 800;
+      var se = document.scrollingElement || document.documentElement;
+      if (prog) {
+        var max = Math.max(1, se.scrollHeight - vh);
+        prog.style.transform = 'scaleX(' + clamp(se.scrollTop / max).toFixed(4) + ')';
+      }
+      if (scrub && words.length) {
+        var sr = scrub.getBoundingClientRect();
+        var sp0 = reduce ? 1 : clamp((vh * 0.85 - sr.top) / (sr.height + vh * 0.2));
+        var n0 = Math.round(sp0 * words.length * 1.04);
+        for (var a = 0; a < words.length; a += 1) { words[a].classList.toggle('on', a < n0); }
+      }
+      if (chart && line && L) {
+        var r = chart.getBoundingClientRect();
+        var p = reduce ? 1 : clamp((vh * 0.92 - r.top) / (r.height * 0.95));
+        line.style.strokeDashoffset = (L * (1 - p)).toFixed(1);
+        if (area) { area.style.opacity = (p * p).toFixed(3); }
+        chart.classList.toggle('is-done', p >= 1);
+      }
+      if (steps) {
+        var s = steps.getBoundingClientRect();
+        var spp = reduce ? 1 : clamp((vh * 0.62 - s.top) / Math.max(1, s.height));
+        steps.style.setProperty('--p', spp.toFixed(4));
+        for (var k = 0; k < stepEls.length; k += 1) {
+          stepEls[k].classList.toggle('is-visited', spp >= (k + 0.35) / stepEls.length || spp >= 0.999);
+        }
+      }
+      var cur = -1;
+      for (var j = 0; j < navs.length; j += 1) {
+        var id = (navs[j].getAttribute('href') || '').slice(1);
+        var sec = id && document.getElementById(id);
+        if (sec && sec.getBoundingClientRect().top <= 120) { cur = j; }
+      }
+      for (var m = 0; m < navs.length; m += 1) {
+        navs[m].classList.toggle('is-cur', m === cur);
+        navs[m].classList.toggle('is-visited', m < cur);
+        if (m === cur) { navs[m].setAttribute('aria-current', 'true'); } else { navs[m].removeAttribute('aria-current'); }
+      }
+    };
+    on(window, 'scroll', upd, true);
+    on(window, 'resize', upd);
+    upd();
+    var t1 = setTimeout(upd, 500);
+    off.push(function () { clearTimeout(t1); });
+
+    // play-once reveals. The signature is clipped while hidden, so the footer is watched instead.
+    var sig = root.querySelector('.v4-sig');
+    var stats = root.querySelectorAll('.v4-st');
+    var watch = root.querySelectorAll('.v4-ranks, .v4-answer, .v4-foot, .v4-count, .v4-st');
+    if (window.IntersectionObserver && !reduce) {
+      var count = function (el) {
+        var to = parseFloat(el.getAttribute('data-to') || '0');
+        var t0 = performance.now();
+        var step = function (now) {
+          var q = Math.min(1, (now - t0) / 1500);
+          el.textContent = Math.round(to * (1 - Math.pow(1 - q, 3))).toLocaleString('en-US');
+          if (q < 1) { requestAnimationFrame(step); }
+        };
+        requestAnimationFrame(step);
+      };
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          if (!en.isIntersecting) { return; }
+          io.unobserve(en.target);
+          var c = en.target.classList;
+          if (c.contains('v4-count')) { count(en.target); }
+          else if (c.contains('v4-foot')) { if (sig) { sig.classList.add('in'); } }
+          else { c.add('in'); }
+        });
+      }, { threshold: 0.3 });
+      if (sig) { sig.classList.add('arm'); }
+      for (var z = 0; z < stats.length; z += 1) { stats[z].classList.add('arm'); }
+      for (var w = 0; w < watch.length; w += 1) { io.observe(watch[w]); }
+      off.push(function () { io.disconnect(); });
+    } else {
+      for (var y = 0; y < watch.length; y += 1) { watch[y].classList.add('in'); }
+      if (sig) { sig.classList.add('in'); }
+    }
+    this.stopFx = function () { off.forEach(function (f) { f(); }); };
+  }
+  measure() {
+    var r = this.rootRef.current;
+    if (!r) { return; }
+    var imgs = r.querySelectorAll('img');
+    var described = 0, deco = 0;
+    for (var i = 0; i < imgs.length; i += 1) {
+      var a = imgs[i].getAttribute('alt');
+      if (a === '') { deco += 1; } else if (a && a.trim()) { described += 1; }
+    }
+    var words = (r.innerText || '').split(/\s+/).filter(Boolean).length;
+    this.setState({ rep: {
+      h1: r.querySelectorAll('h1').length,
+      h2: r.querySelectorAll('h2').length,
+      h3: r.querySelectorAll('h3').length,
+      links: r.querySelectorAll('a[href]').length,
+      img: imgs.length,
+      described: described,
+      deco: deco,
+      words: words.toLocaleString('en-US')
+    } });
+  }
+  renderVals() {
+    var self = this;
+    var st = this.state || {};
+    var svc = st.svc || 1;
+    var faq = st.faq === undefined ? 1 : st.faq;
+    var need = st.need || 1;
+    var crawl = !!st.crawl;
+    var menu = !!st.menu;
+    var drafted = !!st.drafted;
+    var rep = st.rep || { h1: 0, h2: 0, h3: 0, links: 0, img: 0, described: 0, deco: 0, words: '0' };
+    var needs = ['Link building', 'SEO for SaaS', 'Technical audit', 'Local SEO', 'AI search and AEO', 'Influencer outreach', 'eCommerce SEO', 'Not sure yet'];
+    var svcToNeed = { 1: 2, 2: 3, 3: 2, 4: 4, 5: 1, 6: 7, 7: 6 };
+    var vals = {
+      yes: true,
+      rootRef: this.rootRef,
+      preRef: this.preRef,
+      preOn: st.pre !== 'done',
+      rootCls: (crawl ? 'is-crawl' : '') + (st.scanning ? ' is-scanning' : '') + (st.pre === 'done' || st.pre === 'land' ? '' : ' is-pre'),
+      crawlP: crawl ? 'true' : 'false',
+      rep: rep,
+      showRep: crawl && !st.scanning && !st.repHide,
+      hideRep: function () { self.setState({ repHide: true }); },
+      toggleCrawl: function () {
+        var next = !crawl;
+        self.setState({ crawl: next, scanning: true, menu: false, repHide: false });
+        clearTimeout(self.scanT);
+        self.scanT = setTimeout(function () {
+          self.setState({ scanning: false });
+          if (next) { self.measure(); }
+        }, 980);
+      },
+      menuOpen: menu,
+      menuExp: menu ? 'true' : 'false',
+      menuCls: menu ? 'is-open' : '',
+      toggleMenu: function () { self.setState({ menu: !menu }); },
+      closeMenu: function () { self.setState({ menu: false }); },
+      drafted: drafted,
+      formCls: drafted ? 'is-hidden' : '',
+      draft: st.draft || '',
+      mailto: st.mailto || 'mailto:rifatsadatrahi@gmail.com',
+      copyLabel: st.copied ? 'Copied' : (st.copyFailed ? 'Select the text to copy' : 'Copy message'),
+      linksNeed: function () { self.setState({ need: 1, drafted: false }); },
+      edit: function () { self.setState({ drafted: false }); },
+      copy: function () {
+        var text = st.draft || '';
+        var ok = function () { self.setState({ copied: true, copyFailed: false }); };
+        var fail = function () { self.setState({ copied: false, copyFailed: true }); };
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(ok, fail); } else { fail(); }
+        } catch (err) { fail(); }
+      },
+      submit: function (e) {
+        if (e && e.preventDefault) { e.preventDefault(); }
+        var form = e ? (e.currentTarget || e.target) : null;
+        var field = function (name) {
+          var el = form && form.elements ? form.elements[name] : null;
+          return el && el.value ? String(el.value).trim() : '';
+        };
+        var name = field('name');
+        var body = [
+          'Hi Rifat,', '',
+          'I would like a free consultation.', '',
+          'Name: ' + name,
+          'Email: ' + field('email'),
+          'Website: ' + (field('website') || 'not added'),
+          'I need: ' + needs[need - 1], '',
+          'My goals: ' + (field('goals') || 'not added'), '',
+          'Thanks,', name
+        ].join('\n');
+        var subject = 'Free consultation request: ' + needs[need - 1];
+        var href = 'mailto:rifatsadatrahi@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        self.setState({ drafted: true, draft: body, mailto: href, copied: false, copyFailed: false });
+      }
+    };
+    var i;
+    for (i = 1; i <= 7; i += 1) {
+      (function (n) {
+        vals['s' + n] = svc === n;
+        vals['o' + n] = svc === n ? 'is-open' : '';
+        vals['x' + n] = svc === n ? 'true' : 'false';
+        vals['pick' + n] = function () {
+          self.setState({ svc: n }, function () {
+            if ((self.rootRef.current ? self.rootRef.current.clientWidth : 1200) > 1000) { return; }
+            var el = document.getElementById('svc-' + n);
+            var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (el && el.scrollIntoView) { el.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' }); }
+          });
+        };
+        vals['go' + n] = function (e) {
+          if (e && e.preventDefault) { e.preventDefault(); }
+          self.setState({ svc: n }, function () {
+            var wide = (self.rootRef.current ? self.rootRef.current.clientWidth : 1200) > 1000;
+            var el = document.getElementById(wide ? 'services' : 'svc-' + n);
+            var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (el && el.scrollIntoView) { el.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' }); }
+          });
+        };
+        vals['quote' + n] = function () { self.setState({ need: svcToNeed[n] || 8, drafted: false }); };
+      })(i);
+    }
+    for (i = 1; i <= 5; i += 1) {
+      (function (n) {
+        vals['f' + n] = faq === n;
+        vals['fo' + n] = faq === n ? 'is-open' : '';
+        vals['fx' + n] = faq === n ? 'true' : 'false';
+        vals['tog' + n] = function () { self.setState({ faq: faq === n ? 0 : n }); };
+      })(i);
+    }
+    for (i = 1; i <= 8; i += 1) {
+      (function (n) {
+        vals['n' + n] = need === n ? 'is-on' : '';
+        vals['np' + n] = need === n ? 'true' : 'false';
+        vals['need' + n] = function () { self.setState({ need: n }); };
+      })(i);
+    }
+    return vals;
+  }
+}
+</script>
+</body>
+</html>
